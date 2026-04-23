@@ -1,0 +1,6676 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rosenberg Immobilien — Leipzigs Maklerhaus mit WOW-Faktor</title>
+<meta name="description" content="Rosenberg Immobilien Leipzig. Wir verkaufen Ihre Immobilie im strukturierten Bieterverfahren — durchschnittlich +8,4 % über Angebotspreis, in 4–8 Wochen. Persönlich. Präzise. Mit WOW-Faktor." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   ROSENBERG IMMOBILIEN — Editorial Luxe
+   ============================================================ */
+
+:root {
+  --ink:        #0E0E0C;
+  --ink-2:     #16140F;
+  --ink-3:     #1F1C16;
+  --paper:    #F4EEE2;
+  --paper-2: #EAE2D2;
+  --paper-3:  #D9CFB9;
+  --gold:    #C8A468;
+  --gold-2:  #B8956A;
+  --gold-soft: #D4B57E;
+  --warm:    #F2EDE0;
+  --rust:   #8B5A3C;
+  --line:   rgba(244, 238, 226, 0.12);
+  --line-dark: rgba(14, 14, 12, 0.10);
+
+  --font-display: 'Fraunces', 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --easing-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --easing-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--warm);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--gold); color: var(--ink); }
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+/* Subtle film grain overlay everywhere */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.4s var(--easing-out);
+  mix-blend-mode: difference;
+}
+
+.nav.scrolled {
+  padding: 16px 40px;
+  background: rgba(14, 14, 12, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  mix-blend-mode: normal;
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.nav-logo .mark {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-size: 0.7em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  position: relative;
+  font-weight: 500;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold-soft);
+  transition: width 0.4s var(--easing-out);
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.3s var(--easing-out);
+  border: 1px solid var(--gold);
+  /* Escape parent mix-blend-difference so button stays solid gold on all backgrounds */
+  mix-blend-mode: normal;
+  isolation: isolate;
+  box-shadow: 0 4px 16px rgba(200, 164, 104, 0.25);
+}
+
+.nav-cta:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+  color: var(--ink);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(200, 164, 104, 0.4);
+}
+
+/* Make sure nav-cta link's underline (from nav-links a::after) doesn't show */
+.nav-links a.nav-cta::after { display: none; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 120px 40px 60px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 20%, rgba(200, 164, 104, 0.10), transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(139, 90, 60, 0.08), transparent 50%),
+    linear-gradient(180deg, #16140F 0%, #0E0E0C 100%);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(14,14,12,0.45) 0%, rgba(14,14,12,0.92) 100%),
+    url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2400&q=80");
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.1) saturate(0.75);
+  z-index: 0;
+}
+
+.hero-meta {
+  position: absolute;
+  top: 120px;
+  right: 40px;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  text-align: right;
+  z-index: 2;
+  line-height: 1.8;
+}
+
+.hero-meta strong {
+  color: var(--gold-soft);
+  font-weight: 500;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--easing-out) 0.3s forwards;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 60px;
+  height: 1px;
+  background: var(--gold-soft);
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(48px, 9vw, 148px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  margin-bottom: 40px;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+
+.hero-headline .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1.4s var(--easing-out) forwards;
+}
+
+.hero-headline .word:nth-child(1) { animation-delay: 0.5s; }
+.hero-headline .word:nth-child(2) { animation-delay: 0.65s; }
+.hero-headline .word:nth-child(3) { animation-delay: 0.8s; }
+.hero-headline .word:nth-child(4) { animation-delay: 0.95s; }
+.hero-headline .word:nth-child(5) { animation-delay: 1.1s; }
+
+.hero-headline em {
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  color: var(--gold-soft);
+}
+
+.hero-bottom {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+  margin-top: 60px;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--easing-out) 1.4s forwards;
+}
+
+.hero-sub {
+  max-width: 480px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--paper-3);
+  font-weight: 400;
+}
+
+.hero-sub strong { color: var(--paper); font-weight: 500; }
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 18px 36px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.4s var(--easing-out);
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(200, 164, 104, 0.3);
+}
+
+.btn-primary svg { transition: transform 0.4s var(--easing-out); }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.btn-ghost {
+  color: var(--paper);
+  padding: 18px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  transition: all 0.3s var(--easing-out);
+  background: rgba(244, 238, 226, 0.04);
+  backdrop-filter: blur(10px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-ghost:hover {
+  border-color: var(--paper);
+  background: rgba(244, 238, 226, 0.10);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+  opacity: 0;
+  animation: fadeUp 1s var(--easing-out) 2s forwards;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, transparent, var(--gold-soft));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(0.4); opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   MARQUEE / TICKER
+   ============================================================ */
+
+.ticker {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 24px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  position: relative;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 80px;
+  white-space: nowrap;
+  animation: tickerScroll 40s linear infinite;
+  width: fit-content;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.ticker-item .num {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--rust);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.ticker-item .label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.ticker-divider {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold-2);
+  font-size: 28px;
+  align-self: center;
+}
+
+@keyframes tickerScroll {
+  to { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   GALLERY MARQUEE — visual welcome
+   ============================================================ */
+
+.gallery-marquee {
+  background: var(--ink);
+  padding: 80px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery-marquee::before,
+.gallery-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 200px;
+  z-index: 2;
+  pointer-events: none;
+}
+.gallery-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--ink), transparent);
+}
+.gallery-marquee::after {
+  right: 0;
+  background: linear-gradient(-90deg, var(--ink), transparent);
+}
+
+.gallery-track {
+  display: flex;
+  gap: 24px;
+  animation: galleryScroll 60s linear infinite;
+  width: fit-content;
+}
+
+.gallery-marquee:hover .gallery-track { animation-play-state: paused; }
+
+.gallery-item {
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  display: block;
+  height: 420px;
+  width: auto;
+  object-fit: cover;
+  filter: brightness(0.92) saturate(0.9);
+  transition: all 0.7s var(--easing-out);
+}
+
+.gallery-item:hover img {
+  filter: brightness(1.05) saturate(1.1);
+  transform: scale(1.03);
+}
+
+.gallery-item .label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--paper);
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 500;
+  z-index: 2;
+}
+
+.gallery-item .label small {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+@keyframes galleryScroll {
+  to { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   PHILOSOPHY (light section)
+   ============================================================ */
+
+.philosophy {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 140px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.philo-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1fr 1.1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.philo-image {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background-image:
+    linear-gradient(180deg, rgba(244,238,226,0) 0%, rgba(139,90,60,0.10) 100%),
+    url("https://images.unsplash.com/photo-1600573472556-e636c2acda88?auto=format&fit=crop&w=900&q=80");
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.05) saturate(0.92);
+  margin-top: 40px;
+}
+
+.philo-image::after {
+  content: "Leipziger Altbau · Schleußig";
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--paper);
+  font-weight: 500;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+}
+
+.philo-label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.philo-label::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--rust);
+}
+
+.philo-headline {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-top: 40px;
+  font-variation-settings: "opsz" 144;
+}
+
+.philo-headline em {
+  font-style: italic;
+  color: var(--rust);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.philo-text {
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink-2);
+  margin-bottom: 32px;
+  font-weight: 400;
+}
+
+.philo-text:first-letter {
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 0.85;
+  float: left;
+  margin: 6px 12px 0 0;
+  color: var(--rust);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.philo-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-top: 48px;
+  padding-left: 28px;
+  border-left: 2px solid var(--gold);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.philo-attr {
+  margin-top: 16px;
+  padding-left: 30px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+}
+
+/* ============================================================
+   STATS
+   ============================================================ */
+
+.stats {
+  background: var(--paper);
+  padding: 0 40px 140px;
+  color: var(--ink);
+}
+
+.stats-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--ink);
+}
+
+.stat {
+  padding: 50px 32px;
+  border-right: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  transition: background 0.3s ease;
+}
+
+.stat:last-child { border-right: none; }
+.stat:hover { background: rgba(200, 164, 104, 0.08); }
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 5vw, 72px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+
+.stat-num em {
+  font-style: italic;
+  color: var(--rust);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.stat-num .small {
+  font-size: 0.55em;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-2);
+  margin-left: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* ============================================================
+   FEATURED PROPERTIES (Editorial Magazine Layout)
+   ============================================================ */
+
+.properties {
+  background: var(--ink);
+  padding: 140px 40px;
+  position: relative;
+}
+
+.section-head {
+  max-width: 1400px;
+  margin: 0 auto 80px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+}
+
+.section-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-eyebrow::before {
+  content: "";
+  width: 30px; height: 1px;
+  background: var(--gold-soft);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 5.5vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.section-link {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--paper);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--gold-soft);
+  padding-bottom: 6px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.section-link:hover { color: var(--gold-soft); }
+
+.props-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 32px;
+}
+
+.prop {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.prop-1 { grid-column: span 7; }
+.prop-2 { grid-column: span 5; margin-top: 80px; }
+.prop-3 { grid-column: span 5; }
+.prop-4 { grid-column: span 7; margin-top: -60px; }
+
+.prop-img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  filter: brightness(0.95) saturate(0.9);
+  transition: all 0.7s var(--easing-out);
+}
+
+.prop-2 .prop-img, .prop-3 .prop-img { aspect-ratio: 3/4; }
+.prop-1 .prop-img, .prop-4 .prop-img { aspect-ratio: 16/11; }
+
+.prop:hover .prop-img {
+  filter: brightness(1.05) saturate(1.1);
+  transform: scale(1.02);
+}
+
+.prop-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.prop-tag.reserved {
+  background: var(--rust);
+  color: var(--paper);
+}
+
+.prop-tag.new {
+  background: var(--gold);
+}
+
+.prop-info {
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: start;
+}
+
+.prop-meta {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.prop-name {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 144;
+  margin-bottom: 12px;
+}
+
+.prop-specs {
+  display: flex;
+  gap: 18px;
+  font-size: 12px;
+  color: var(--paper-3);
+  letter-spacing: 0.05em;
+}
+
+.prop-specs span { display: inline-flex; align-items: center; gap: 6px; }
+
+.prop-price {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--gold-soft);
+  white-space: nowrap;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.prop-price .currency {
+  font-size: 0.7em;
+  font-style: normal;
+  color: var(--paper-3);
+  margin-right: 4px;
+  font-weight: 400;
+}
+
+/* ============================================================
+   EDITORIAL SPREAD — full-bleed image with quote
+   ============================================================ */
+
+.spread {
+  position: relative;
+  height: 90vh;
+  min-height: 600px;
+  max-height: 900px;
+  background-image:
+    linear-gradient(180deg, rgba(14,14,12,0.4) 0%, rgba(14,14,12,0.85) 100%),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: flex-end;
+  padding: 80px 40px;
+  overflow: hidden;
+}
+
+.spread-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+
+.spread-quote {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(36px, 4.5vw, 68px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+}
+
+.spread-quote em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.spread-meta {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  font-weight: 600;
+  border-top: 1px solid var(--gold-soft);
+  padding-top: 24px;
+  max-width: 320px;
+  margin-left: auto;
+  text-align: right;
+  line-height: 1.8;
+}
+
+.spread-meta strong {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  display: block;
+  margin-top: 8px;
+  text-transform: none;
+}
+
+/* ============================================================
+   PROCESS / BIETERVERFAHREN
+   ============================================================ */
+
+.process {
+  background: var(--paper-2);
+  color: var(--ink);
+  padding: 140px 40px;
+  position: relative;
+}
+
+.process-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.process-head {
+  max-width: 800px;
+  margin-bottom: 100px;
+}
+
+.process-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 5.5vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 32px;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+
+.process-title em {
+  font-style: italic;
+  color: var(--rust);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.process-intro {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 600px;
+}
+
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--ink);
+}
+
+.step {
+  padding: 40px 32px 60px;
+  border-right: 1px solid var(--line-dark);
+  position: relative;
+  transition: background 0.4s ease;
+}
+
+.step:last-child { border-right: none; }
+.step:hover { background: var(--paper); }
+
+.step-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--rust);
+  margin-bottom: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 500;
+}
+
+.step-num .duration {
+  font-style: normal;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+
+.step-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ============================================================
+   DISTRICTS / LEIPZIG STADTTEILE
+   ============================================================ */
+
+.districts {
+  background: var(--ink);
+  padding: 140px 40px;
+}
+
+.districts-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.district {
+  background: var(--ink-2);
+  padding: 36px 28px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.5s var(--easing-out);
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.district::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.45;
+  transition: all 0.7s var(--easing-out);
+  z-index: 0;
+  filter: grayscale(0.5) contrast(1.05);
+}
+
+.district::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14,14,12,0.30) 0%, rgba(14,14,12,0.85) 100%);
+  z-index: 1;
+  transition: opacity 0.5s var(--easing-out);
+}
+
+.district:hover::before {
+  opacity: 0.75;
+  filter: grayscale(0) contrast(1.1);
+  transform: scale(1.08);
+}
+
+.district:hover::after {
+  background: linear-gradient(180deg, rgba(14,14,12,0.10) 0%, rgba(14,14,12,0.75) 100%);
+}
+
+.district-name {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  position: relative;
+  z-index: 2;
+  font-variation-settings: "opsz" 144;
+  transition: color 0.4s ease;
+}
+
+.district:hover .district-name {
+  color: var(--gold-soft);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.district-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  font-weight: 500;
+}
+
+.district-info .price {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold-soft);
+  font-weight: 400;
+}
+
+/* District backgrounds - European architecture, interiors, neighborhood feel */
+.district:nth-child(1)::before { background-image: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80"); }
+.district:nth-child(2)::before { background-image: url("https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80"); }
+.district:nth-child(3)::before { background-image: url("https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=900&q=80"); }
+.district:nth-child(4)::before { background-image: url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"); }
+.district:nth-child(5)::before { background-image: url("https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=900&q=80"); }
+.district:nth-child(6)::before { background-image: url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80"); }
+.district:nth-child(7)::before { background-image: url("https://images.unsplash.com/photo-1600563438938-a9a27216b4f5?auto=format&fit=crop&w=900&q=80"); }
+.district:nth-child(8)::before { background-image: url("https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?auto=format&fit=crop&w=900&q=80"); }
+
+/* ============================================================
+   GALLERY / BILDWELT - Editorial collage
+   ============================================================ */
+
+.gallery {
+  background: var(--ink);
+  padding: 0 0 140px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-head {
+  max-width: 1400px;
+  margin: 0 auto 60px;
+  padding: 100px 40px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+}
+
+.gallery-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 5.5vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+}
+
+.gallery-title em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.gallery-text {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--paper-3);
+  max-width: 480px;
+}
+
+.gallery-text strong { color: var(--paper); font-weight: 500; }
+
+.collage {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 110px;
+  gap: 16px;
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.05) saturate(0.9);
+  transition: all 0.7s var(--easing-out);
+  cursor: pointer;
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(14,14,12,0.7));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.tile:hover {
+  filter: contrast(1.1) saturate(1.1);
+  transform: scale(1.01);
+}
+
+.tile:hover::after { opacity: 1; }
+
+.tile-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--paper);
+  font-weight: 500;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s ease;
+}
+
+.tile:hover .tile-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tile-caption .accent {
+  color: var(--gold-soft);
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 4px;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+/* Asymmetric tile placements - creates editorial rhythm */
+.t-1 { grid-column: span 5; grid-row: span 4; background-image: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"); }
+.t-2 { grid-column: span 4; grid-row: span 3; background-image: url("https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80"); }
+.t-3 { grid-column: span 3; grid-row: span 3; background-image: url("https://images.unsplash.com/photo-1565182999561-18d7dc61c393?auto=format&fit=crop&w=900&q=80"); }
+.t-4 { grid-column: span 3; grid-row: span 3; background-image: url("https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=900&q=80"); }
+.t-5 { grid-column: span 4; grid-row: span 4; background-image: url("https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1100&q=80"); }
+.t-6 { grid-column: span 5; grid-row: span 3; background-image: url("https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=1200&q=80"); }
+.t-7 { grid-column: span 3; grid-row: span 3; background-image: url("https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80"); }
+.t-8 { grid-column: span 4; grid-row: span 3; background-image: url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1100&q=80"); }
+
+/* ============================================================
+   MARKET REPORT - Big numbers as art
+   ============================================================ */
+
+.market {
+  background:
+    linear-gradient(180deg, rgba(14,14,12,0.92) 0%, rgba(22,20,15,0.96) 100%),
+    url("https://images.unsplash.com/photo-1582655463692-8edd02d6a90b?auto=format&fit=crop&w=2400&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 140px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.market::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(ellipse at top right, rgba(200, 164, 104, 0.08), transparent 60%);
+  pointer-events: none;
+}
+
+.market-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.market-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 80px;
+  align-items: end;
+}
+
+.market-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 6vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+}
+
+.market-title em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.market-text {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--paper-3);
+  max-width: 480px;
+}
+
+.market-text strong { color: var(--paper); font-weight: 500; }
+
+.market-figure {
+  text-align: center;
+  padding: 80px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 60px 0;
+}
+
+.market-big {
+  font-family: var(--font-display);
+  font-size: clamp(120px, 22vw, 320px);
+  font-weight: 200;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+}
+
+.market-big em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-weight: 300;
+}
+
+.market-caption {
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  margin-top: 32px;
+  font-weight: 500;
+}
+
+.market-caption .accent { color: var(--gold-soft); }
+
+.market-quotes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 60px;
+  margin-top: 60px;
+}
+
+.mini-stat {
+  border-left: 1px solid var(--gold-soft);
+  padding-left: 24px;
+}
+
+.mini-stat-num {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.03em;
+}
+
+.mini-stat-num em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.mini-stat-label {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--paper-3);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   TESTIMONIALS - Editorial quotes
+   ============================================================ */
+
+.testimonials {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 140px 40px;
+  position: relative;
+}
+
+.testimonials-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonial-eyebrow {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 60px;
+  font-weight: 600;
+}
+
+.testimonial-eyebrow .stars {
+  font-family: var(--font-display);
+  color: var(--gold);
+  margin-right: 12px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+
+.testimonial-card {
+  text-align: center;
+  margin-bottom: 100px;
+  position: relative;
+}
+
+.testimonial-portraits {
+  display: flex;
+  justify-content: center;
+  gap: -12px;
+  margin-bottom: 40px;
+}
+
+.testimonial-portrait {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 3px solid var(--paper);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-left: -14px;
+  filter: grayscale(0.2) contrast(1.05);
+}
+
+.testimonial-portrait:first-child { margin-left: 0; }
+
+.review-author-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+  filter: grayscale(0.2) contrast(1.05);
+}
+
+.review-author {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+}
+
+.review-author small {
+  display: block;
+  color: var(--ink-2);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  margin-top: 2px;
+  font-size: 10px;
+  font-style: italic;
+}
+
+.testimonial-quote {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(32px, 4.5vw, 64px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variation-settings: "opsz" 144;
+  position: relative;
+}
+
+.testimonial-quote em {
+  font-style: italic;
+  color: var(--rust);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.testimonial-quote::before {
+  content: "“";
+  font-family: var(--font-display);
+  font-size: 1em;
+  color: var(--gold);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.testimonial-quote::after {
+  content: "”";
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.testimonial-attr {
+  margin-top: 32px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+}
+
+.testimonial-attr .place {
+  color: var(--ink-2);
+  font-weight: 400;
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--gold);
+}
+
+.review-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 80px;
+  padding-top: 60px;
+  border-top: 1px solid var(--line-dark);
+}
+
+.review-item {
+  border-left: 2px solid var(--gold);
+  padding-left: 24px;
+}
+
+.review-stars {
+  font-family: var(--font-display);
+  color: var(--gold);
+  font-size: 18px;
+  margin-bottom: 16px;
+  letter-spacing: 0.1em;
+}
+
+.review-text {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 16px;
+  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.review-author {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+}
+
+/* ============================================================
+   FOUNDER / TEAM
+   ============================================================ */
+
+.founder {
+  background: var(--ink);
+  padding: 140px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.founder-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.founder-img-wrap {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+
+.founder-img {
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(135deg, rgba(200, 164, 104, 0.15) 0%, transparent 60%),
+    url("images/timm-sonnenfeld.png");
+  background-size: cover;
+  background-position: center;
+  filter: contrast(1.05) saturate(0.85);
+}
+
+.founder-badge {
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 24px 32px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 18px;
+  border-radius: 100%;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.1;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  animation: spin 24s linear infinite;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.founder-badge .center {
+  font-size: 24px;
+  font-weight: 600;
+  font-style: normal;
+  color: var(--ink);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.founder-content .section-eyebrow {
+  margin-bottom: 32px;
+}
+
+.founder-name {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 5vw, 80px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+  margin-bottom: 8px;
+}
+
+.founder-name em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.founder-role {
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+.founder-text {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--paper-3);
+  margin-bottom: 24px;
+}
+
+.founder-text strong { color: var(--paper); font-weight: 500; }
+
+.founder-meta {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.founder-meta-item .label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.founder-meta-item .value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--paper);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144;
+}
+
+/* ============================================================
+   CTA / VALUATION
+   ============================================================ */
+
+.cta {
+  background:
+    linear-gradient(180deg, rgba(22, 20, 15, 0.88) 0%, rgba(14, 14, 12, 0.96) 100%),
+    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=80");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding: 0 40px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 160px 0;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(200, 164, 104, 0.15), transparent 60%),
+    radial-gradient(ellipse at 50% 80%, rgba(139, 90, 60, 0.10), transparent 60%);
+  pointer-events: none;
+}
+
+.cta-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 32px;
+  font-weight: 600;
+}
+
+.cta-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(48px, 8vw, 132px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  margin-bottom: 32px;
+  font-variation-settings: "opsz" 144;
+}
+
+.cta-title em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-weight: 400;
+}
+
+.cta-text {
+  font-size: 18px;
+  color: var(--paper-3);
+  max-width: 540px;
+  margin: 0 auto 56px;
+  line-height: 1.6;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-divider {
+  margin: 80px auto 0;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: center;
+  color: var(--paper-3);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.cta-divider::before,
+.cta-divider::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+}
+
+.cta-phone {
+  margin-top: 32px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  transition: color 0.3s ease;
+}
+
+.cta-phone:hover { color: var(--gold-soft); }
+.cta-phone .icon {
+  font-size: 0.7em;
+  color: var(--gold-soft);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 80px 40px 40px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  font-variation-settings: "opsz" 144;
+}
+
+.footer-brand em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.footer-tag {
+  font-size: 13px;
+  color: var(--paper-3);
+  line-height: 1.6;
+  max-width: 320px;
+  margin-bottom: 32px;
+}
+
+.footer-address {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--paper-3);
+}
+
+.footer-address strong { color: var(--paper); font-weight: 500; }
+
+.footer-col h4 {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 12px;
+}
+
+.footer-col a {
+  font-size: 13px;
+  color: var(--paper-3);
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--gold-soft); }
+
+.footer-bottom {
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-bottom a:hover { color: var(--gold-soft); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1100px) {
+  .market { background-attachment: scroll; }
+  .nav { padding: 20px 24px; }
+  .nav-links { display: none; }
+
+  .hero { padding: 120px 24px 60px; }
+  .hero-meta { display: none; }
+  .hero-bottom { grid-template-columns: 1fr; gap: 40px; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .btn-primary, .btn-ghost { justify-content: center; }
+
+  .philosophy, .properties, .process, .districts, .market, .testimonials, .founder, .cta, .footer {
+    padding-left: 24px; padding-right: 24px;
+  }
+
+  .philo-grid { grid-template-columns: 1fr; gap: 48px; }
+  .philo-image { aspect-ratio: 16/10; margin-top: 0; }
+
+  .spread {
+    height: auto;
+    min-height: 500px;
+    background-attachment: scroll;
+    padding: 60px 24px;
+  }
+  .spread-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .spread-meta {
+    margin-left: 0;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .gallery-marquee { padding: 50px 0; }
+  .gallery-item img { height: 280px; }
+  .gallery-marquee::before, .gallery-marquee::after { width: 80px; }
+
+  .cta { background-attachment: scroll; }
+
+  .gallery-head { grid-template-columns: 1fr; gap: 32px; padding: 80px 24px 0; }
+  .collage { padding: 0 24px; grid-auto-rows: 80px; gap: 12px; }
+  .t-1, .t-5, .t-6 { grid-column: span 12; grid-row: span 3; }
+  .t-2, .t-3, .t-4, .t-7, .t-8 { grid-column: span 6; grid-row: span 3; }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat { border-bottom: 1px solid var(--line-dark); }
+  .stat:nth-child(2) { border-right: none; }
+  .stat:nth-child(3), .stat:nth-child(4) { border-bottom: none; }
+
+  .props-grid { grid-template-columns: 1fr; gap: 48px; }
+  .prop-1, .prop-2, .prop-3, .prop-4 {
+    grid-column: span 1;
+    margin-top: 0;
+  }
+
+  .process-steps { grid-template-columns: 1fr; }
+  .step { border-right: none; border-bottom: 1px solid var(--line-dark); }
+  .step:last-child { border-bottom: none; }
+
+  .districts-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .market-head { grid-template-columns: 1fr; gap: 32px; }
+  .market-quotes { grid-template-columns: 1fr; gap: 32px; }
+
+  .review-row { grid-template-columns: 1fr; gap: 24px; }
+
+  .founder-grid { grid-template-columns: 1fr; gap: 60px; }
+  .founder-meta { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  .section-head { grid-template-columns: 1fr; }
+
+  .cta-phone { font-size: 22px; }
+}
+
+@media (max-width: 600px) {
+  .ticker-item { font-size: 20px; }
+  .nav-cta { padding: 10px 16px; font-size: 12px; }
+  .stat-num { font-size: 48px; }
+  .market-quotes { grid-template-columns: 1fr; }
+  .districts-grid { grid-template-columns: 1fr; }
+  .step { padding: 32px 20px 40px; }
+}
+
+/* ============================================================
+   ⚡ MADNESS LAYER — krasse Effekte
+   ============================================================ */
+
+/* ---------- Page Load Curtain ---------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  transition: clip-path 1.4s cubic-bezier(0.76, 0, 0.24, 1) 0.6s,
+              opacity 0.4s ease 1.8s;
+  clip-path: inset(0 0 0 0);
+}
+
+.loader.done {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-mark {
+  font-family: var(--font-display);
+  font-size: clamp(80px, 18vw, 280px);
+  font-weight: 200;
+  color: var(--paper);
+  letter-spacing: -0.05em;
+  font-variation-settings: "opsz" 144;
+  display: flex;
+  gap: 0.05em;
+  line-height: 0.85;
+}
+
+.loader-mark span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(120%);
+  animation: loaderChar 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.loader-mark span:nth-child(1) { animation-delay: 0.1s; }
+.loader-mark span:nth-child(2) { animation-delay: 0.18s; }
+.loader-mark span:nth-child(3) { animation-delay: 0.26s; }
+.loader-mark span:nth-child(4) { animation-delay: 0.34s; }
+.loader-mark span:nth-child(5) { animation-delay: 0.42s; }
+.loader-mark span em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.loader-line {
+  width: 0;
+  height: 1px;
+  background: var(--gold-soft);
+  animation: loaderLine 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.6s forwards;
+  opacity: 0;
+}
+
+.loader-pct {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  font-weight: 500;
+  opacity: 0;
+  animation: loaderFade 0.4s ease 0.5s forwards;
+}
+
+@keyframes loaderChar {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loaderLine {
+  0% { width: 0; opacity: 1; }
+  100% { width: 280px; opacity: 1; }
+}
+@keyframes loaderFade {
+  to { opacity: 1; }
+}
+
+body.loading { overflow: hidden; }
+
+/* ---------- Custom Cursor (Desktop only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+
+  body { cursor: none; }
+  a, button, input, .prop, .district, .gallery-item, .stat, .step,
+  .nav-cta, .btn-primary, .btn-ghost, .section-link, .cta-phone,
+  .footer-col a, .nav-links a, .testimonial-portrait, .review-avatar,
+  [role="button"] { cursor: none; }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 6px;
+    height: 6px;
+    background: var(--paper);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease, background 0.3s ease, opacity 0.3s ease;
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+
+  .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--paper);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99997;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.3s ease,
+                background 0.3s ease,
+                opacity 0.3s ease;
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+
+  .cursor-dot.hover-link { opacity: 0; }
+  .cursor-ring.hover-link {
+    width: 60px; height: 60px;
+    border-color: var(--gold-soft);
+    background: rgba(200, 164, 104, 0.10);
+  }
+
+  .cursor-ring.hover-image {
+    width: 120px; height: 120px;
+    background: var(--gold);
+    border-color: var(--gold);
+    mix-blend-mode: difference;
+  }
+  .cursor-dot.hover-image { opacity: 0; }
+
+  .cursor-label {
+    position: fixed;
+    top: 0; left: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .cursor-label.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ---------- Hero Spotlight (cursor-following) ---------- */
+.hero {
+  --mx: 50%;
+  --my: 50%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 600px at var(--mx) var(--my),
+    rgba(200, 164, 104, 0.18),
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.hero:hover::after { opacity: 1; }
+
+/* ---------- Hero Headline Variable-Font Hover Magic ---------- */
+.hero-headline .word {
+  transition: font-variation-settings 0.6s var(--easing-out),
+              letter-spacing 0.6s var(--easing-out);
+  cursor: default;
+}
+
+.hero-headline .word:hover {
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  letter-spacing: 0.01em;
+}
+
+.hero-headline .word:hover em {
+  text-shadow:
+    1px 0 0 rgba(200, 164, 104, 0.6),
+    -1px 0 0 rgba(139, 90, 60, 0.5);
+}
+
+/* ---------- Mega Background Typography ---------- */
+.mega-watermark {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(140px, 26vw, 480px);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: rgba(244, 238, 226, 0.025);
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+  font-variation-settings: "opsz" 144;
+  user-select: none;
+}
+
+.mega-watermark em {
+  font-style: italic;
+  color: rgba(200, 164, 104, 0.04);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.mega-watermark.dark {
+  color: rgba(14, 14, 12, 0.04);
+}
+.mega-watermark.dark em { color: rgba(139, 90, 60, 0.06); }
+
+/* Position variants */
+.mega-watermark.tr { top: -80px; right: -80px; transform: rotate(-4deg); }
+.mega-watermark.bl { bottom: -100px; left: -120px; }
+.mega-watermark.center { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* ---------- Image Reveal Curtain (scroll-triggered) ---------- */
+.reveal-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal-img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  z-index: 5;
+  transform-origin: bottom center;
+  transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.reveal-img.in-view::before {
+  transform: scaleY(0);
+}
+
+.reveal-img.dark-curtain::before { background: var(--paper); }
+
+/* ---------- 3D Tilt prep ---------- */
+.props-grid { perspective: 2000px; }
+
+.prop {
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.prop .prop-img {
+  transform: translateZ(0);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s var(--easing-out);
+}
+
+/* ---------- Glitch hover on testimonial quote ---------- */
+.testimonial-quote {
+  transition: text-shadow 0.3s ease;
+}
+.testimonial-quote:hover {
+  animation: subtleGlitch 0.4s ease-in-out;
+}
+
+@keyframes subtleGlitch {
+  0%, 100% { text-shadow: none; }
+  20% { text-shadow: 2px 0 var(--rust), -2px 0 rgba(200, 164, 104, 0.5); }
+  40% { text-shadow: -2px 0 var(--rust), 2px 0 rgba(200, 164, 104, 0.5); }
+  60% { text-shadow: 1px 0 var(--rust), -1px 0 rgba(200, 164, 104, 0.5); }
+}
+
+/* ---------- Marquee ticker reactivity ---------- */
+.ticker-track {
+  transition: animation-duration 0.4s ease;
+  animation-play-state: running;
+  will-change: transform;
+}
+
+.ticker:hover .ticker-track {
+  animation-duration: 80s;
+}
+
+/* ---------- Section number badges ---------- */
+.section-number {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--gold-soft);
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  z-index: 2;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 500;
+}
+
+.section-number::before {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: var(--gold-soft);
+  vertical-align: middle;
+  margin-right: 12px;
+  opacity: 0.5;
+}
+
+/* ---------- Counter animation (smooth) ---------- */
+.stat-num,
+.mini-stat-num {
+  transition: transform 0.4s var(--easing-out);
+}
+
+.stat:hover .stat-num {
+  transform: translateX(8px);
+}
+
+/* ---------- Mega Hero Background — animated grain noise overlay ---------- */
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1, 0 0 0 0 0.95, 0 0 0 0 0.85, 0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  animation: noiseShift 1.2s steps(4) infinite;
+}
+
+@keyframes noiseShift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-3%, 2%); }
+  50%  { transform: translate(2%, -3%); }
+  75%  { transform: translate(-2%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Distortion filter on hero hover ---------- */
+.hero-bg {
+  transition: filter 1s var(--easing-out);
+}
+
+.hero:hover .hero-bg {
+  filter: contrast(1.15) saturate(0.85) hue-rotate(2deg);
+}
+
+/* ---------- Stretch-text on stat hover ---------- */
+.stat-num em {
+  display: inline-block;
+  transition: font-variation-settings 0.6s var(--easing-out);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+.stat:hover .stat-num em {
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+}
+
+/* ---------- Marquee gallery: cursor-reactive scaling ---------- */
+.gallery-item {
+  transition: transform 0.5s var(--easing-out);
+}
+
+/* ---------- Property hover: floating "ANSEHEN" tag ---------- */
+.prop {
+  position: relative;
+}
+
+.prop-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(14,14,12,0.9));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  padding: 32px;
+  pointer-events: none;
+}
+
+.prop:hover .prop-overlay { opacity: 1; }
+
+.prop-overlay-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold-soft);
+  font-size: 22px;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 500;
+  transform: translateY(20px);
+  transition: transform 0.6s var(--easing-out);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.prop:hover .prop-overlay-text {
+  transform: translateY(0);
+}
+
+.prop-overlay-text::after {
+  content: "→";
+  display: inline-block;
+  transition: transform 0.4s var(--easing-out);
+  font-style: normal;
+}
+.prop:hover .prop-overlay-text::after {
+  transform: translateX(8px);
+}
+
+/* ---------- Scroll Progress Bar ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.1s ease;
+  box-shadow: 0 0 12px rgba(200, 164, 104, 0.6);
+}
+
+/* ============================================================
+   🍪 COOKIE BANNER & ♿ ACCESSIBILITY AID
+   ============================================================ */
+
+.cookie-banner {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  right: 32px;
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(14, 14, 12, 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--line);
+  padding: 32px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 4px;
+  transform: translateY(120%);
+  transition: transform 0.8s var(--easing-out);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+}
+
+.cookie-banner.visible { transform: translateY(0); }
+
+.cookie-content h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--paper);
+  margin-bottom: 12px;
+}
+
+.cookie-content p {
+  font-size: 14px;
+  color: var(--paper-3);
+  line-height: 1.5;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-cookie {
+  padding: 12px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cookie.primary {
+  background: var(--gold);
+  color: var(--ink);
+  border: 1px solid var(--gold);
+}
+
+.btn-cookie.ghost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.btn-cookie:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200, 164, 104, 0.3);
+}
+
+/* Accessibility Aid Panel */
+.a11y-panel {
+  position: fixed;
+  bottom: 100px;
+  left: 32px;
+  width: 320px;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  padding: 32px;
+  z-index: 999;
+  border-radius: 4px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--easing-out), opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.a11y-panel.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.a11y-panel h4 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--gold-soft);
+  margin-bottom: 24px;
+}
+
+.a11y-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.a11y-row:last-child { border-bottom: none; }
+
+.a11y-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--paper-3);
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--ink-3);
+  transition: .4s;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--paper-3);
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider { background-color: var(--gold); }
+input:checked + .slider:before { transform: translateX(20px); background-color: var(--ink); }
+
+/* Floating Support Button */
+.a11y-toggle {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  width: 54px;
+  height: 54px;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  color: var(--gold-soft);
+  border-radius: 50%;
+  z-index: 1000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s var(--easing-out);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.a11y-toggle:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: scale(1.05);
+}
+
+.a11y-toggle svg { width: 24px; height: 24px; }
+
+/* Accessibility Global States */
+body.high-contrast {
+  --ink: #000;
+  --paper: #fff;
+  --gold: #ffcc00;
+  --gold-soft: #ffcc00;
+  --paper-3: #eee;
+  --warm: #fff;
+}
+
+body.large-text { font-size: 1.2em; }
+
+body.stop-animations * {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.highlight-links a {
+  background: yellow !important;
+  color: black !important;
+  outline: 2px solid black !important;
+  text-decoration: underline !important;
+}
+
+@media (max-width: 600px) {
+  .cookie-banner { bottom: 0; left: 0; right: 0; border-radius: 0; }
+  .a11y-panel { width: calc(100% - 40px); left: 20px; bottom: 80px; }
+  .a11y-toggle { bottom: 20px; left: 20px; }
+}
+
+/* ---------- Hide native cursor cleanly on touch ---------- */
+@media (hover: none) {
+  .cursor-dot, .cursor-ring, .cursor-label { display: none !important; }
+  body { cursor: auto !important; }
+}
+
+/* ---------- Section transitions ---------- */
+.philosophy, .properties, .process, .districts,
+.market, .testimonials, .founder, .cta {
+  position: relative;
+}
+
+/* ---------- Founder badge: extra spin layer ---------- */
+.founder-badge::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed var(--gold);
+  border-radius: 50%;
+  animation: spin 16s linear infinite reverse;
+  opacity: 0.5;
+}
+
+/* ---------- District hover: zoom + tilt ---------- */
+.district {
+  transition: transform 0.5s var(--easing-out), background 0.4s ease;
+}
+.district:hover {
+  transform: scale(0.98) translateY(-4px);
+}
+
+/* ---------- Big inline number flair on philo ---------- */
+.philo-content {
+  position: relative;
+}
+
+.philo-floating-num {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  font-family: var(--font-display);
+  font-size: 280px;
+  font-weight: 200;
+  font-style: italic;
+  color: rgba(139, 90, 60, 0.06);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+/* ---------- Section indicator line ---------- */
+.section-eyebrow,
+.philo-label {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Smooth scroll override (replace native) ---------- */
+html { scroll-behavior: auto; }
+
+/* ---------- Sticky CTA pill (always visible) ---------- */
+.sticky-cta {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 32px rgba(200, 164, 104, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s var(--easing-out);
+}
+
+.sticky-cta.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sticky-cta:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.sticky-cta .pulse {
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+  border-radius: 50%;
+  position: relative;
+}
+
+.sticky-cta .pulse::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  animation: pulseRing 2s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* ---------- Mobile mega watermark sizing ---------- */
+@media (max-width: 1100px) {
+  .mega-watermark { font-size: clamp(100px, 30vw, 200px); }
+  .philo-floating-num { font-size: 160px; top: -20px; }
+  .section-number { right: 24px; top: 24px; font-size: 12px; }
+}
+
+/* ============================================================
+   💎 VALUATION CALCULATOR — krass
+   ============================================================ */
+
+.calc {
+  background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+  padding: 140px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.calc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(200, 164, 104, 0.08), transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(139, 90, 60, 0.06), transparent 50%);
+  pointer-events: none;
+}
+
+.calc-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.calc-head {
+  text-align: center;
+  margin-bottom: 80px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.calc-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(40px, 6vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+  margin: 24px 0 32px;
+}
+
+.calc-title em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-weight: 400;
+}
+
+.calc-intro {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--paper-3);
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.calc-intro strong { color: var(--gold-soft); font-weight: 500; }
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ---------- Form Side ---------- */
+.calc-form {
+  background: rgba(244, 238, 226, 0.025);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 48px;
+  border-radius: 4px;
+}
+
+.calc-step {
+  margin-bottom: 36px;
+}
+
+.calc-step:last-child { margin-bottom: 0; }
+
+.calc-step-label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calc-step-label .num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.calc-step-value {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--paper);
+  font-size: 22px;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.calc-step-value strong { color: var(--gold-soft); font-weight: 500; }
+
+/* Toggle row (Wohnung / Haus) */
+.calc-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: rgba(14, 14, 12, 0.4);
+  border: 1px solid var(--line);
+  padding: 6px;
+  border-radius: 999px;
+}
+
+.calc-toggle label {
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+  padding: 14px 16px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--paper-3);
+  font-weight: 500;
+  border-radius: 999px;
+  transition: all 0.4s var(--easing-out);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.calc-toggle input[type="radio"] { display: none; }
+
+.calc-toggle label:has(input:checked) {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(200, 164, 104, 0.3);
+}
+
+/* Custom Select */
+.calc-select-wrap {
+  position: relative;
+}
+
+.calc-select {
+  width: 100%;
+  background: rgba(14, 14, 12, 0.5);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  padding: 18px 24px;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+  border-radius: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding-right: 48px;
+}
+
+.calc-select:hover, .calc-select:focus {
+  border-color: var(--gold-soft);
+  background: rgba(14, 14, 12, 0.8);
+  outline: none;
+}
+
+.calc-select option {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px;
+}
+
+.calc-select-wrap::after {
+  content: "↓";
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold-soft);
+  font-size: 16px;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+/* Range Slider */
+.calc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(244, 238, 226, 0.10);
+  border-radius: 999px;
+  outline: none;
+  margin: 16px 0 8px;
+  cursor: pointer;
+  background-image: linear-gradient(90deg, var(--gold) 0%, var(--gold-soft) var(--fill, 50%), rgba(244,238,226,0.10) var(--fill, 50%));
+  background-size: 100% 100%;
+  transition: background 0.2s ease;
+}
+
+.calc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: var(--paper);
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  cursor: grab;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(200, 164, 104, 0.4);
+}
+
+.calc-range::-webkit-slider-thumb:hover,
+.calc-range::-webkit-slider-thumb:active {
+  background: var(--gold);
+  border-color: var(--paper);
+  transform: scale(1.15);
+  cursor: grabbing;
+}
+
+.calc-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  background: var(--paper);
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  cursor: grab;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(200, 164, 104, 0.4);
+}
+
+.calc-range-track {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--paper-3);
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+/* Chips for select-style options */
+.calc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.calc-chip {
+  position: relative;
+  padding: 12px 18px;
+  background: rgba(14, 14, 12, 0.4);
+  border: 1px solid var(--line);
+  color: var(--paper-3);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s var(--easing-out);
+  user-select: none;
+}
+
+.calc-chip input { display: none; }
+
+.calc-chip:hover {
+  border-color: var(--gold-soft);
+  color: var(--paper);
+}
+
+.calc-chip:has(input:checked) {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(200, 164, 104, 0.25);
+}
+
+/* Feature toggle (checkbox style chips) */
+.calc-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.calc-feature {
+  position: relative;
+  padding: 14px 16px;
+  background: rgba(14, 14, 12, 0.4);
+  border: 1px solid var(--line);
+  color: var(--paper-3);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s var(--easing-out);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+}
+
+.calc-feature input { display: none; }
+
+.calc-feature:hover {
+  border-color: var(--gold-soft);
+  color: var(--paper);
+}
+
+.calc-feature .check {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--paper-3);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.calc-feature .check::after {
+  content: "✓";
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.calc-feature:has(input:checked) {
+  background: rgba(200, 164, 104, 0.10);
+  border-color: var(--gold);
+  color: var(--paper);
+}
+
+.calc-feature:has(input:checked) .check {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.calc-feature:has(input:checked) .check::after {
+  opacity: 1;
+}
+
+/* ---------- Result Side ---------- */
+.calc-result {
+  position: sticky;
+  top: 100px;
+  background: var(--ink);
+  border: 1px solid var(--gold-soft);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+}
+
+.calc-result-head {
+  background: linear-gradient(135deg, rgba(200,164,104,0.15), rgba(139,90,60,0.10));
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.calc-result-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  font-weight: 600;
+}
+
+.calc-result-eyebrow .live {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  margin-right: 8px;
+  animation: livePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.calc-result-body {
+  padding: 40px 32px;
+}
+
+.calc-result-label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.calc-value-big {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  transition: all 0.4s ease;
+}
+
+.calc-value-big .currency {
+  font-size: 0.4em;
+  color: var(--gold-soft);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+}
+
+.calc-value-big.updating { color: var(--gold-soft); }
+
+.calc-value-range {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--paper-3);
+  margin-bottom: 32px;
+}
+
+.calc-value-range strong {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--paper);
+  font-size: 18px;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+/* SVG Gauge / Range Visualization */
+.calc-gauge {
+  margin: 32px 0;
+  position: relative;
+}
+
+.calc-gauge-track {
+  height: 8px;
+  background: rgba(244, 238, 226, 0.08);
+  border-radius: 999px;
+  position: relative;
+  overflow: visible;
+}
+
+.calc-gauge-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--rust), var(--gold), var(--gold-soft));
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.8s var(--easing-out);
+  box-shadow: 0 0 16px rgba(200, 164, 104, 0.5);
+}
+
+.calc-gauge-marker {
+  position: absolute;
+  top: -8px;
+  width: 4px;
+  height: 24px;
+  background: var(--paper);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: left 0.8s var(--easing-out);
+  box-shadow: 0 0 16px rgba(244, 238, 226, 0.6);
+}
+
+.calc-gauge-marker::after {
+  content: "Ihr Objekt";
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--paper);
+  white-space: nowrap;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.calc-gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+.calc-gauge-labels strong {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold-soft);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 4px;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+/* Bidder bonus highlight */
+.calc-bidder {
+  margin-top: 32px;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at top right, rgba(200,164,104,0.15), transparent 70%),
+    rgba(200, 164, 104, 0.06);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.calc-bidder::before {
+  content: "+8,4%";
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 100px;
+  color: rgba(200, 164, 104, 0.10);
+  font-weight: 300;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+
+.calc-bidder-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  font-weight: 600;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.calc-bidder-value {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 1;
+}
+
+.calc-bidder-value .currency {
+  font-size: 0.55em;
+  color: var(--gold-soft);
+  font-style: normal;
+  font-weight: 400;
+  margin-right: 4px;
+}
+
+.calc-bidder-text {
+  font-size: 12px;
+  color: var(--paper-3);
+  margin-top: 8px;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+/* Confidence indicator */
+.calc-confidence {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.calc-conf-item {
+  text-align: center;
+}
+
+.calc-conf-num {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.calc-conf-num strong { color: var(--paper); font-style: normal; font-weight: 500; }
+
+.calc-conf-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  margin-top: 6px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* CTA inside calc */
+.calc-cta {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.calc-cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 18px 24px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s var(--easing-out);
+}
+
+.calc-cta-btn:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200, 164, 104, 0.4);
+}
+
+.calc-cta-note {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--paper-3);
+  letter-spacing: 0.05em;
+}
+
+/* Update animation flash */
+@keyframes valueFlash {
+  0% { color: var(--paper); }
+  50% { color: var(--gold-soft); transform: scale(1.02); }
+  100% { color: var(--paper); transform: scale(1); }
+}
+
+.calc-value-big.flash { animation: valueFlash 0.6s ease-out; }
+
+/* District list shows trend pill */
+.district-trend {
+  display: inline-block;
+  background: rgba(200, 164, 104, 0.15);
+  color: var(--gold-soft);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 8px;
+  font-weight: 600;
+}
+.district-trend.hot { background: rgba(200, 164, 104, 0.25); color: var(--gold); }
+.district-trend.cool { background: rgba(139, 90, 60, 0.15); color: var(--rust); }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .calc { padding: 100px 24px; }
+  .calc-grid { grid-template-columns: 1fr; gap: 24px; }
+  .calc-form { padding: 32px 24px; }
+  .calc-result { position: static; }
+  .calc-features { grid-template-columns: 1fr; }
+  .calc-confidence { grid-template-columns: 1fr; gap: 16px; }
+  .calc-conf-item { display: flex; align-items: center; gap: 12px; text-align: left; }
+  .calc-conf-label { margin-top: 0; }
+}
+
+@media (max-width: 600px) {
+  .calc-step-value { font-size: 18px; }
+  .calc-value-big { font-size: 56px; }
+  .calc-bidder-value { font-size: 28px; }
+}
+
+/* ============================================================
+   🧠 CONVERSION OPTIMIZATION LAYER
+   ============================================================ */
+
+/* ---------- Hero trust bullets ---------- */
+.hero-trust {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--easing-out) 1.7s forwards;
+}
+
+.hero-trust-item {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--paper-3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.hero-trust-item::before {
+  content: "✓";
+  color: var(--gold-soft);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* ---------- Trust Bar (after hero / ticker) ---------- */
+.trust-bar {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 36px 40px;
+  border-bottom: 1px solid rgba(14, 14, 12, 0.10);
+}
+
+.trust-bar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.trust-bar-label {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  max-width: 160px;
+}
+
+.trust-bar-label strong {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink);
+  letter-spacing: 0;
+  text-transform: none;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.trust-badges {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+
+.trust-badge:hover { opacity: 1; }
+
+.trust-badge-icon {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--rust);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--rust);
+  font-size: 14px;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  flex-shrink: 0;
+}
+
+.trust-badge-text {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.trust-badge-text strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variation-settings: "opsz" 144;
+  margin-bottom: 2px;
+}
+
+/* ---------- Mobile Nav (hamburger + drawer) ---------- */
+.nav-burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: rgba(244, 238, 226, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 101;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.nav-burger span {
+  position: absolute;
+  width: 18px;
+  height: 1.5px;
+  background: var(--paper);
+  transition: all 0.4s var(--easing-out);
+  border-radius: 2px;
+}
+
+.nav-burger span:nth-child(1) { transform: translateY(-4px); }
+.nav-burger span:nth-child(2) { transform: translateY(4px); }
+
+.nav-burger.open span:nth-child(1) { transform: rotate(45deg); background: var(--gold-soft); }
+.nav-burger.open span:nth-child(2) { transform: rotate(-45deg); background: var(--gold-soft); }
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 420px;
+  height: 100vh;
+  background: var(--ink);
+  z-index: 99;
+  padding: 100px 32px 40px;
+  transform: translateX(100%);
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+}
+
+.mobile-drawer.open { transform: translateX(0); }
+
+.mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 14, 12, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 98;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.mobile-drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+.mobile-drawer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-drawer-links a {
+  display: block;
+  padding: 18px 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--paper);
+  border-bottom: 1px solid var(--line);
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 144;
+  transition: color 0.3s ease, padding 0.3s ease;
+}
+
+.mobile-drawer-links a:hover {
+  color: var(--gold-soft);
+  padding-left: 8px;
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.mobile-drawer-links a small {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 11px;
+  color: var(--paper-3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.mobile-drawer-cta {
+  margin-top: auto;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.mobile-drawer-phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--gold-soft);
+  margin-bottom: 16px;
+  font-variation-settings: "opsz" 144;
+  font-weight: 400;
+}
+
+.mobile-drawer-meta {
+  font-size: 11px;
+  color: var(--paper-3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+/* ---------- Mobile bottom CTA bar ---------- */
+.mobile-bottom-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: var(--ink-2);
+  border-top: 1px solid var(--gold-soft);
+  padding: 12px 16px env(safe-area-inset-bottom) 16px;
+  gap: 12px;
+}
+
+.mobile-bottom-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: background 0.3s ease;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.mobile-bottom-btn .icon {
+  font-size: 18px;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.mobile-bottom-btn small {
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--paper-3);
+  margin-top: 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mobile-bottom-btn.primary {
+  background: var(--gold);
+  color: var(--ink);
+  flex: 1.4;
+}
+.mobile-bottom-btn.primary small { color: rgba(14, 14, 12, 0.7); }
+.mobile-bottom-btn.primary:active { background: var(--gold-soft); }
+
+.mobile-bottom-btn.secondary {
+  background: rgba(244, 238, 226, 0.06);
+  color: var(--paper);
+  border: 1px solid var(--line);
+}
+.mobile-bottom-btn.secondary:active { background: rgba(244, 238, 226, 0.12); }
+
+/* ---------- Calculator: Multi-Step Progress ---------- */
+.calc-progress {
+  margin-bottom: 32px;
+}
+
+.calc-progress-bar {
+  height: 3px;
+  background: rgba(244, 238, 226, 0.10);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.calc-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+  border-radius: 999px;
+  width: 33.33%;
+  transition: width 0.6s var(--easing-out);
+  box-shadow: 0 0 12px rgba(200, 164, 104, 0.5);
+}
+
+.calc-steps-tabs {
+  display: flex;
+  gap: 8px;
+  position: relative;
+}
+
+.calc-tab {
+  flex: 1;
+  padding: 14px 16px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--paper-3);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s var(--easing-out);
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.calc-tab .step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(244, 238, 226, 0.10);
+  color: var(--paper-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 11px;
+  font-weight: 600;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.calc-tab:hover {
+  border-color: var(--gold-soft);
+  color: var(--paper);
+}
+
+.calc-tab.active {
+  background: rgba(200, 164, 104, 0.10);
+  border-color: var(--gold);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.calc-tab.active .step-num {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.calc-tab.completed .step-num {
+  background: var(--gold-soft);
+  color: var(--ink);
+}
+
+.calc-tab.completed .step-num::after {
+  content: "✓";
+  font-style: normal;
+  font-family: var(--font-body);
+}
+
+.calc-tab.completed .step-num span { display: none; }
+
+/* Hide step content not active */
+.calc-step-group { display: none; }
+.calc-step-group.active { display: block; animation: stepFadeIn 0.4s var(--easing-out); }
+
+@keyframes stepFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Step navigation buttons */
+.calc-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.calc-nav-btn {
+  flex: 1;
+  padding: 16px 24px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s var(--easing-out);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.calc-nav-btn.primary {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+  flex: 1.4;
+}
+
+.calc-nav-btn.primary:hover {
+  background: var(--gold-soft);
+  transform: translateY(-1px);
+}
+
+.calc-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.calc-nav-btn.back {
+  flex: 0.6;
+}
+
+/* Step header */
+.calc-step-header {
+  margin-bottom: 28px;
+}
+
+.calc-step-header h3 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--paper);
+  margin-bottom: 6px;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.01em;
+}
+
+.calc-step-header h3 em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.calc-step-header p {
+  font-size: 14px;
+  color: var(--paper-3);
+  line-height: 1.5;
+}
+
+/* Tooltip */
+.calc-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--paper-3);
+  color: var(--paper-3);
+  font-size: 10px;
+  font-weight: 600;
+  margin-left: 6px;
+  cursor: help;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.calc-help:hover {
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+}
+
+.calc-help::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: normal;
+  width: 220px;
+  letter-spacing: 0;
+  text-align: left;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+.calc-help:hover::after { opacity: 1; }
+
+/* ---------- Result panel: live activity ticker ---------- */
+.calc-activity {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--paper-3);
+  letter-spacing: 0.05em;
+}
+
+.calc-activity .dot {
+  width: 6px;
+  height: 6px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: livePulse 1.6s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.calc-activity strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* ---------- Result panel: Loss aversion display ---------- */
+.calc-loss {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: rgba(139, 90, 60, 0.08);
+  border-left: 3px solid var(--rust);
+  border-radius: 4px;
+  font-size: 13px;
+  color: var(--paper-3);
+  line-height: 1.5;
+}
+
+.calc-loss strong {
+  display: block;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--paper);
+  font-size: 18px;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.calc-loss .amount {
+  color: var(--rust);
+  font-weight: 600;
+}
+
+/* ---------- Result panel: Anchor comparison ---------- */
+.calc-anchor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.calc-anchor-item {
+  padding: 20px;
+  text-align: center;
+  position: relative;
+}
+
+.calc-anchor-item:first-child {
+  border-right: 1px solid var(--line);
+  opacity: 0.6;
+}
+
+.calc-anchor-item:first-child .calc-anchor-num {
+  text-decoration: line-through;
+  text-decoration-color: var(--rust);
+  text-decoration-thickness: 2px;
+}
+
+.calc-anchor-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.calc-anchor-item:last-child .calc-anchor-label { color: var(--gold-soft); }
+
+.calc-anchor-num {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--paper);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144;
+  line-height: 1;
+}
+
+.calc-anchor-item:last-child .calc-anchor-num {
+  font-style: italic;
+  color: var(--gold);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+/* ---------- Lead capture form (Step 4) ---------- */
+.calc-lead {
+  text-align: center;
+}
+
+.calc-lead-icon {
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.calc-lead h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--paper);
+  margin-bottom: 12px;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.calc-lead h3 em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.calc-lead p {
+  font-size: 14px;
+  color: var(--paper-3);
+  line-height: 1.6;
+  margin-bottom: 28px;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.calc-lead-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.calc-input {
+  width: 100%;
+  background: rgba(14, 14, 12, 0.5);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  padding: 16px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.calc-input::placeholder { color: var(--paper-3); }
+
+.calc-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(14, 14, 12, 0.8);
+}
+
+.calc-input.error {
+  border-color: var(--rust);
+}
+
+.calc-input-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.calc-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--paper-3);
+  line-height: 1.5;
+  user-select: none;
+}
+
+.calc-checkbox input { display: none; }
+
+.calc-checkbox .check-box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--paper-3);
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.calc-checkbox input:checked + .check-box {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.calc-checkbox input:checked + .check-box::after {
+  content: "✓";
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.calc-checkbox a {
+  color: var(--gold-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.calc-trust-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--paper-3);
+  letter-spacing: 0.05em;
+}
+
+.calc-trust-row span { display: flex; align-items: center; gap: 6px; }
+.calc-trust-row span::before {
+  content: "✓";
+  color: var(--gold-soft);
+  font-weight: 700;
+}
+
+/* ---------- Success state after lead submit ---------- */
+.calc-success {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.calc-success-icon {
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  font-size: 40px;
+  animation: successPop 0.6s var(--easing-out);
+}
+
+@keyframes successPop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.calc-success h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--paper);
+  font-weight: 300;
+  margin-bottom: 12px;
+  font-variation-settings: "opsz" 144;
+}
+
+.calc-success h3 em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.calc-success p {
+  color: var(--paper-3);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.calc-success p strong { color: var(--paper); font-weight: 500; }
+
+/* ---------- Smart defaults note (helps quick start) ---------- */
+.calc-quick-tip {
+  background: rgba(200, 164, 104, 0.06);
+  border-left: 2px solid var(--gold-soft);
+  padding: 14px 18px;
+  border-radius: 4px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--paper-3);
+  line-height: 1.5;
+}
+
+.calc-quick-tip strong { color: var(--paper); font-weight: 500; }
+
+/* ---------- Responsive: Mobile shows hamburger, hide desktop links ---------- */
+@media (max-width: 1100px) {
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+  .mobile-bottom-bar { display: flex; }
+  /* Add bottom padding so content not hidden behind bottom bar */
+  body { padding-bottom: 84px; }
+  /* Move sticky CTA up */
+  .sticky-cta { display: none; }
+
+  .trust-bar { padding: 28px 24px; }
+  .trust-bar-inner { grid-template-columns: 1fr; gap: 24px; }
+  .trust-badges { gap: 24px; justify-content: flex-start; }
+  .trust-badge-text { font-size: 10px; }
+  .trust-badge-icon { width: 36px; height: 36px; font-size: 12px; }
+
+  .calc-input-row { grid-template-columns: 1fr; }
+  .calc-anchor { grid-template-columns: 1fr; }
+  .calc-anchor-item:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+
+  .calc-tab { font-size: 11px; padding: 10px 8px; }
+  .calc-tab span:not(.step-num) { display: none; }
+}
+
+</style>
+</head>
+<body class="loading">
+
+<!-- ===== Page Load Curtain ===== -->
+<div class="loader" id="loader">
+  <div class="loader-mark">
+    <span>R</span><span>O</span><span><em>S</em></span><span>E</span><span>N</span>
+  </div>
+  <div class="loader-line"></div>
+  <div class="loader-pct" id="loaderPct">Maklerhaus · Leipzig</div>
+</div>
+
+<!-- ===== Custom Cursor ===== -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-label" id="cursorLabel"></div>
+
+<!-- ===== Scroll Progress ===== -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ===== Sticky CTA Pill ===== -->
+<a href="#rechner" class="sticky-cta" id="stickyCta">
+  <span class="pulse"></span>
+  Wert ermitteln
+</a>
+
+<!-- ===========================================================
+     NAVIGATION
+     =========================================================== -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo">
+    Rosenberg <span class="mark">Immobilien</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#philosophie">Philosophie</a></li>
+    <li><a href="objekt.html">Objekte</a></li>
+    <li><a href="#verfahren">Verfahren</a></li>
+    <li><a href="#leipzig">Leipzig</a></li>
+    <li><a href="#markt">Markt 2026</a></li>
+    <li><a href="#rechner">Rechner</a></li>
+    <li><a href="#kontakt" class="nav-cta">Wertermittlung &nbsp;→</a></li>
+  </ul>
+
+  <button class="nav-burger" id="navBurger" aria-label="Menü öffnen">
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- ===== Mobile Drawer ===== -->
+<div class="mobile-drawer-overlay" id="drawerOverlay"></div>
+<aside class="mobile-drawer" id="mobileDrawer">
+  <ul class="mobile-drawer-links">
+    <li><a href="#philosophie" data-close-drawer>Philosophie<small>Unsere Haltung</small></a></li>
+    <li><a href="objekt.html" data-close-drawer>Objekte<small>174 aktuelle Immobilien</small></a></li>
+    <li><a href="#verfahren" data-close-drawer>Verfahren<small>Bieterverfahren in 4 Akten</small></a></li>
+    <li><a href="#leipzig" data-close-drawer>Leipzig<small>Stadtteile &amp; Lagen</small></a></li>
+    <li><a href="#markt" data-close-drawer>Markt 2026<small>Aktueller Marktbericht</small></a></li>
+    <li><a href="#rechner" data-close-drawer>Wert berechnen<small>Live-Sofort­indikation</small></a></li>
+  </ul>
+  <div class="mobile-drawer-cta">
+    <a href="tel:034148989750" class="mobile-drawer-phone">
+      <span>☎</span> 0341 489 897 50
+    </a>
+    <div class="mobile-drawer-meta">
+      Mo–Fr · 9:00–19:00 Uhr<br>
+      Sa · 10:00–14:00 Uhr<br><br>
+      <strong style="color: var(--gold-soft);">★ ★ ★ ★ ★</strong>&nbsp;5,0 · Google
+    </div>
+  </div>
+</aside>
+
+<!-- ===== Mobile Bottom CTA Bar ===== -->
+<div class="mobile-bottom-bar">
+  <a href="tel:034148989750" class="mobile-bottom-btn secondary">
+    <span class="icon">☎</span>
+    Anrufen
+    <small>Direkt</small>
+  </a>
+  <a href="#rechner" class="mobile-bottom-btn primary">
+    <span class="icon">€</span>
+    Wert ermitteln
+    <small>Kostenlos · 60 Sek.</small>
+  </a>
+  <a href="objekt.html" class="mobile-bottom-btn secondary">
+    <span class="icon">⌂</span>
+    Objekte
+    <small>174 aktuell</small>
+  </a>
+</div>
+
+<!-- ===========================================================
+     HERO
+     =========================================================== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-meta">
+    <strong>Anno 2018</strong><br>
+    Maklerhaus zu Leipzig<br>
+    <strong style="color: var(--gold-soft);">★ ★ ★ ★ ★</strong> &nbsp;5,0
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Immobilien · Leipzig &amp; Region</div>
+
+    <h1 class="hero-headline">
+      <span class="word">Wir</span>
+      <span class="word">verkaufen</span>
+      <span class="word">nicht.</span><br>
+      <span class="word">Wir <em>inszenieren.</em></span>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-sub">
+        Strukturiertes Bieterverfahren statt Festpreis. Persönliche Inszenierung statt Massenexposé. Das Ergebnis: Ihre Immobilie wechselt den Besitzer im Schnitt
+        <strong>+8,4&nbsp;% über Angebotspreis</strong>&nbsp;— in nur 4–8 Wochen.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#rechner" class="btn-primary">
+          Jetzt Wert ermitteln · 60 Sek.
+          <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
+            <path d="M1 7H15M15 7L9 1M15 7L9 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="objekt.html" class="btn-ghost">Objekte ansehen</a>
+      </div>
+    </div>
+
+    <div class="hero-trust">
+      <span class="hero-trust-item">100 % kostenlos</span>
+      <span class="hero-trust-item">Unverbindlich</span>
+      <span class="hero-trust-item">Ergebnis in 48 h</span>
+      <span class="hero-trust-item">5,0 ★ · 100+ Bewertungen</span>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Entdecken</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     TICKER
+     =========================================================== -->
+<section class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="num">+8,4 %</span><span class="label">Über Angebotspreis</span></span>
+    <span class="ticker-divider">✦</span>
+    <span class="ticker-item"><span class="num">174</span><span class="label">Aktuelle Objekte</span></span>
+    <span class="ticker-divider">✦</span>
+    <span class="ticker-item"><span class="num">5,0</span><span class="label">Sterne · Google</span></span>
+    <span class="ticker-divider">✦</span>
+    <span class="ticker-item"><span class="num">4–8</span><span class="label">Wochen bis Notar</span></span>
+    <span class="ticker-divider">✦</span>
+    <span class="ticker-item"><span class="num">3</span><span class="label">Sprachen · DE · EN · ES</span></span>
+    <span class="ticker-divider">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item"><span class="num">+8,4 %</span><span class="label">Über Angebotspreis</span></span>
+    <span class="ticker-divider">✦</span>
+    <span class="ticker-item"><span class="num">174</span><span class="label">Aktuelle Objekte</span></span>
+    <span class="ticker-divider">✦</span>
+    <span class="ticker-item"><span class="num">5,0</span><span class="label">Sterne · Google</span></span>
+    <span class="ticker-divider">✦</span>
+    <span class="ticker-item"><span class="num">4–8</span><span class="label">Wochen bis Notar</span></span>
+    <span class="ticker-divider">✦</span>
+    <span class="ticker-item"><span class="num">3</span><span class="label">Sprachen · DE · EN · ES</span></span>
+    <span class="ticker-divider">✦</span>
+  </div>
+</section>
+
+<!-- ===========================================================
+     TRUST BAR — Authority + Social Proof
+     =========================================================== -->
+<section class="trust-bar" aria-label="Auszeichnungen und Mitgliedschaften">
+  <div class="trust-bar-inner">
+    <div class="trust-bar-label">
+      Vertrauen<strong>basiert auf Daten.</strong>
+    </div>
+    <div class="trust-badges">
+      <a href="https://www.ivd.net/" target="_blank" rel="noopener" class="trust-badge">
+        <div class="trust-badge-icon">IVD</div>
+        <div class="trust-badge-text"><strong>IVD-Mitglied</strong>Immobilien­verband Deutschland</div>
+      </a>
+      <a href="https://www.provenexpert.com/rosenberg-immobiline-gmbh1/" target="_blank" rel="noopener" class="trust-badge">
+        <div class="trust-badge-icon">PE</div>
+        <div class="trust-badge-text"><strong>ProvenExpert</strong>Verifizierte Bewertungen</div>
+      </a>
+      <a href="https://www.immobilienscout24.de/anbieter/profil/rosenberg-immobilien-gmbh" target="_blank" rel="noopener" class="trust-badge">
+        <div class="trust-badge-icon">IS24</div>
+        <div class="trust-badge-text"><strong>ImmoScout24</strong>Premium-Partner Profil</div>
+      </a>
+      <a href="https://www.jacasa.de/immobilienmakler/rosenberg-immobilien-leipzig" target="_blank" rel="noopener" class="trust-badge">
+        <div class="trust-badge-icon">Jac</div>
+        <div class="trust-badge-text"><strong>Jacasa „Top bewertet"</strong>Auszeichnung 2024/25</div>
+      </a>
+      <a href="https://www.immowelt.de/profil/08738fc080d441be86c1a7f0af9d4e43" target="_blank" rel="noopener" class="trust-badge">
+        <div class="trust-badge-icon">★ 5,0</div>
+        <div class="trust-badge-text"><strong>Google &amp; Immowelt</strong>100+ Top-Bewertungen</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     GALLERY MARQUEE — Visual welcome
+     =========================================================== -->
+<section class="gallery-marquee" aria-label="Eindrücke aus aktuellen Objekten">
+  <div class="gallery-track">
+    <a href="objekt.html" class="gallery-item">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/be4dc7a9-b67a-489c-b606-10aa331ab4eb-768x480.jpg" alt="3-Zimmer-Altbauwohnung Gohlis" loading="lazy">
+      <span class="label"><small>Gohlis-Süd · 266.000 €</small>3-Zi-Altbau mit Balkon</span>
+    </a>
+    <a href="objekt.html" class="gallery-item">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/1e72e60e-6611-4e50-9dbe-255d2870d379-768x480.jpg" alt="Denkmalgeschützte Wohnung Zentrum-Süd" loading="lazy">
+      <span class="label"><small>Zentrum-Süd · 159.900 €</small>Denkmal · 2-Zi mit Balkon</span>
+    </a>
+    <a href="objekt.html" class="gallery-item">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/d952ad7e-8b3c-4ac5-8fb5-f8e77396b7ff-768x480.jpg" alt="3-Raumwohnung Taucha" loading="lazy">
+      <span class="label"><small>Taucha · 189.900 €</small>3-Raum mit zwei Balkonen</span>
+    </a>
+    <a href="objekt.html" class="gallery-item">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/942c78ae-e9f7-405b-8d89-903a468428ec-768x480.jpg" alt="3-Raumwohnung Lindenau" loading="lazy">
+      <span class="label"><small>Lindenau · 169.900 €</small>3-Raum mit Stellplatz</span>
+    </a>
+    <a href="objekt.html" class="gallery-item">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/254883e3-7f21-4fcb-8673-6da6cd83dc2d-768x480.jpg" alt="Einfamilienhaus" loading="lazy">
+      <span class="label"><small>Kühren · 279.900 €</small>Einfamilien­haus · 907 m² Grund</span>
+    </a>
+    <a href="objekt.html" class="gallery-item">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/e9b7cd9b-30e0-42b0-b913-0dd37bd25ee0-768x480.jpg" alt="4-Raumwohnung Schleußig" loading="lazy">
+      <span class="label"><small>Schleußig · 276.000 €</small>Moderne 4-Raumwohnung</span>
+    </a>
+    <a href="objekt.html" class="gallery-item">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/6e986f9b-1b82-45c1-a4aa-1bf8ea716f98-768x480.jpg" alt="Mehrfamilienhaus Mügeln" loading="lazy">
+      <span class="label"><small>Mügeln · 99.900 €</small>★ 8,1 % Bruttorendite</span>
+    </a>
+    <!-- duplicate for seamless loop -->
+    <a href="objekt.html" class="gallery-item" aria-hidden="true" tabindex="-1">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/be4dc7a9-b67a-489c-b606-10aa331ab4eb-768x480.jpg" alt="" loading="lazy">
+      <span class="label"><small>Gohlis-Süd · 266.000 €</small>3-Zi-Altbau mit Balkon</span>
+    </a>
+    <a href="objekt.html" class="gallery-item" aria-hidden="true" tabindex="-1">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/1e72e60e-6611-4e50-9dbe-255d2870d379-768x480.jpg" alt="" loading="lazy">
+      <span class="label"><small>Zentrum-Süd · 159.900 €</small>Denkmal · 2-Zi mit Balkon</span>
+    </a>
+    <a href="objekt.html" class="gallery-item" aria-hidden="true" tabindex="-1">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/d952ad7e-8b3c-4ac5-8fb5-f8e77396b7ff-768x480.jpg" alt="" loading="lazy">
+      <span class="label"><small>Taucha · 189.900 €</small>3-Raum mit zwei Balkonen</span>
+    </a>
+    <a href="objekt.html" class="gallery-item" aria-hidden="true" tabindex="-1">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/942c78ae-e9f7-405b-8d89-903a468428ec-768x480.jpg" alt="" loading="lazy">
+      <span class="label"><small>Lindenau · 169.900 €</small>3-Raum mit Stellplatz</span>
+    </a>
+    <a href="objekt.html" class="gallery-item" aria-hidden="true" tabindex="-1">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/254883e3-7f21-4fcb-8673-6da6cd83dc2d-768x480.jpg" alt="" loading="lazy">
+      <span class="label"><small>Kühren · 279.900 €</small>Einfamilien­haus · 907 m² Grund</span>
+    </a>
+    <a href="objekt.html" class="gallery-item" aria-hidden="true" tabindex="-1">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/e9b7cd9b-30e0-42b0-b913-0dd37bd25ee0-768x480.jpg" alt="" loading="lazy">
+      <span class="label"><small>Schleußig · 276.000 €</small>Moderne 4-Raumwohnung</span>
+    </a>
+    <a href="objekt.html" class="gallery-item" aria-hidden="true" tabindex="-1">
+      <img src="https://immobilien-rosenberg-leipzig.de/storage/2026/04/6e986f9b-1b82-45c1-a4aa-1bf8ea716f98-768x480.jpg" alt="" loading="lazy">
+      <span class="label"><small>Mügeln · 99.900 €</small>★ 8,1 % Bruttorendite</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===========================================================
+     PHILOSOPHY
+     =========================================================== -->
+<section class="philosophy" id="philosophie">
+  <div class="section-number">01 · Philosophie</div>
+  <div class="mega-watermark dark tr">WOW<em>·</em></div>
+  <div class="philo-grid">
+    <div class="philo-image" aria-hidden="true"></div>
+
+    <div>
+      <div class="philo-label">Unsere Haltung</div>
+      <h2 class="philo-headline">
+        Eine Immobilie verkauft sich nicht.<br>
+        Sie wird <em>überzeugt.</em>
+      </h2>
+    </div>
+    <div>
+      <p class="philo-text">
+        Die Vermarktung einer Immobilie ist wie ein schön garniertes Dinner — je sorgfältiger die Inszenierung, desto besser das Ergebnis am Tisch. Wir glauben nicht an Schnellschüsse, austauschbare Exposés oder das Prinzip „erstbester Käufer". Wir glauben an Vorbereitung, an Bilder, die Geschichten erzählen, und an ein Verfahren, das den wahren Marktpreis aufdeckt.
+      </p>
+      <p class="philo-text" style="font-size: 17px;">
+        Genau deshalb arbeiten wir bewusst <strong>nicht als die Größten</strong> in Leipzig — sondern als die Sorgfältigsten. Jedes Objekt erhält die Aufmerksamkeit, die nur ein spezialisiertes Maklerhaus geben kann.
+      </p>
+
+      <blockquote class="philo-quote">
+        Maximaler Erlös für unsere Eigentümer. Faire Bedingungen für unsere Käufer. Volle Transparenz für beide Seiten.
+      </blockquote>
+      <div class="philo-attr">— Das Rosenberg-Versprechen</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     STATS BAND
+     =========================================================== -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat">
+      <div class="stat-num"><em><span data-count="8.4" data-decimals="1">0</span></em><span class="small">%</span></div>
+      <div class="stat-label">Durchschnittlich erzielter<br>Mehrerlös vs. Angebotspreis</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span data-count="174">0</span></div>
+      <div class="stat-label">Aktuell betreute<br>Wohnimmobilien</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span data-count="8">0</span></div>
+      <div class="stat-label">Bewertungs&shy;verfahren<br>für präzise Marktwerte</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><em><span data-count="5.0" data-decimals="1">0</span></em></div>
+      <div class="stat-label">Sterne über alle<br>Bewertungs&shy;portale</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     PROPERTIES - Editorial Magazine Layout
+     =========================================================== -->
+<section class="properties" id="objekte">
+  <div class="section-number">02 · Objekte</div>
+  <div class="mega-watermark bl">Objekte<em>.</em></div>
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow">Aktuelle Auswahl · Frühjahr 2026</div>
+      <h2 class="section-title">Ausgewählte<br><em>Objekte.</em></h2>
+    </div>
+    <a href="objekt.html" class="section-link">
+      Alle 174 Objekte ansehen
+      <svg width="14" height="12" viewBox="0 0 14 12" fill="none">
+        <path d="M1 6H13M13 6L8 1M13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="props-grid">
+    <article class="prop prop-1">
+      <a href="objekt.html" style="display: block; color: inherit;">
+      <div class="prop-img" style="background-image: url('https://immobilien-rosenberg-leipzig.de/storage/2026/04/d952ad7e-8b3c-4ac5-8fb5-f8e77396b7ff-768x480.jpg');">
+        <div class="prop-tag new">Verfügbar</div>
+      </div>
+      <div class="prop-overlay"><span class="prop-overlay-text">Objekt ansehen</span></div>
+      <div class="prop-info">
+        <div>
+          <div class="prop-meta">Taucha</div>
+          <h3 class="prop-name">3-Raumwohnung mit zwei Balkonen<br>&amp; elegantem Rundgrundriss</h3>
+          <div class="prop-specs">
+            <span>3 Zimmer</span> · <span>82,5 m²</span> · <span>2 Balkone</span>
+          </div>
+        </div>
+        <div class="prop-price"><span class="currency">€</span>189.900</div>
+      </div>
+      </a>
+    </article>
+
+    <article class="prop prop-2">
+      <a href="objekt.html" style="display: block; color: inherit;">
+      <div class="prop-img" style="background-image: url('https://immobilien-rosenberg-leipzig.de/storage/2026/04/be4dc7a9-b67a-489c-b606-10aa331ab4eb-768x480.jpg');">
+        <div class="prop-tag reserved">Reserviert</div>
+      </div>
+      <div class="prop-overlay"><span class="prop-overlay-text">Objekt ansehen</span></div>
+      <div class="prop-info">
+        <div>
+          <div class="prop-meta">Leipzig · Gohlis-Süd</div>
+          <h3 class="prop-name">Charmante 3-Zimmer-<br>Altbauwohnung mit Balkon</h3>
+          <div class="prop-specs">
+            <span>3 Zi.</span> · <span>83,2 m²</span> · <span>Altbau</span>
+          </div>
+        </div>
+        <div class="prop-price"><span class="currency">€</span>266.000</div>
+      </div>
+      </a>
+    </article>
+
+    <article class="prop prop-3">
+      <a href="objekt.html" style="display: block; color: inherit;">
+      <div class="prop-img" style="background-image: url('https://immobilien-rosenberg-leipzig.de/storage/2026/04/1e72e60e-6611-4e50-9dbe-255d2870d379-768x480.jpg');">
+        <div class="prop-tag reserved">Reserviert</div>
+      </div>
+      <div class="prop-overlay"><span class="prop-overlay-text">Objekt ansehen</span></div>
+      <div class="prop-info">
+        <div>
+          <div class="prop-meta">Leipzig · Zentrum-Süd</div>
+          <h3 class="prop-name">Denkmal&shy;geschützte<br>2-Zimmer-Wohnung mit Balkon</h3>
+          <div class="prop-specs">
+            <span>2 Zi.</span> · <span>50,8 m²</span> · <span>ab Mai bezugsfrei</span>
+          </div>
+        </div>
+        <div class="prop-price"><span class="currency">€</span>159.900</div>
+      </div>
+      </a>
+    </article>
+
+    <article class="prop prop-4">
+      <a href="objekt.html" style="display: block; color: inherit;">
+      <div class="prop-img" style="background-image: url('https://immobilien-rosenberg-leipzig.de/storage/2026/04/6e986f9b-1b82-45c1-a4aa-1bf8ea716f98-768x480.jpg');">
+        <div class="prop-tag new">8,1 % Rendite</div>
+      </div>
+      <div class="prop-overlay"><span class="prop-overlay-text">Objekt ansehen</span></div>
+      <div class="prop-info">
+        <div>
+          <div class="prop-meta">Mügeln · Kapitalanlage</div>
+          <h3 class="prop-name">Mehrfamilienhaus mit<br>Entwicklungs&shy;potenzial — teils vermietet</h3>
+          <div class="prop-specs">
+            <span>5 Wohneinheiten</span> · <span>247 m²</span> · <span>740 m² Grund</span>
+          </div>
+        </div>
+        <div class="prop-price"><span class="currency">€</span>99.900</div>
+      </div>
+      </a>
+    </article>
+  </div>
+</section>
+
+<!-- ===========================================================
+     EDITORIAL SPREAD — full-bleed moment
+     =========================================================== -->
+<section class="spread" aria-label="Inszenierung">
+  <div class="spread-content">
+    <h2 class="spread-quote">
+      Wir lichten Räume nicht ab.<br>Wir <em>erzählen sie.</em>
+    </h2>
+    <div class="spread-meta">
+      Profi-Fotografie · Drohnen­aufnahmen · 360°-Touren · Home-Staging
+      <strong>Das Exposé als Kunstwerk</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     PROCESS / BIETERVERFAHREN
+     =========================================================== -->
+<section class="process" id="verfahren">
+  <div class="section-number">03 · Verfahren</div>
+  <div class="process-inner">
+    <div class="process-head">
+      <div class="philo-label">Das Bieterverfahren</div>
+      <h2 class="process-title">In vier Akten zum<br><em>Höchstgebot.</em></h2>
+      <p class="process-intro">
+        Festpreise verschenken Marge. Unser strukturiertes Bieterverfahren legt den wahren Marktpreis Ihrer Immobilie offen — transparent, fair und nachweislich erfolgreicher.
+      </p>
+    </div>
+
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">I.<span class="duration">Woche 1</span></div>
+        <h3 class="step-title">Wert&shy;ermittlung &amp; Inszenierung</h3>
+        <p class="step-desc">Acht Bewertungsverfahren, Profi-Fotografie, 360°-Tour, Drohnenaufnahmen und ein Exposé, das nicht nach Vorlage klingt.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">II.<span class="duration">Woche 2–3</span></div>
+        <h3 class="step-title">Aktivierung der Nachfrage</h3>
+        <p class="step-desc">Diskreter Vorabversand an unsere Käuferdatenbank, gefolgt von hochkarätiger Vermarktung auf Premium-Portalen.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">III.<span class="duration">Woche 3–5</span></div>
+        <h3 class="step-title">Bonität &amp; Bieter&shy;verfahren</h3>
+        <p class="step-desc">Nur geprüfte Interessenten geben Gebote ab. In Echtzeit, transparent für alle Seiten — Sie behalten die Entscheidung.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">IV.<span class="duration">Woche 6–8</span></div>
+        <h3 class="step-title">Notartermin &amp; Übergabe</h3>
+        <p class="step-desc">Wir koordinieren Notar, Vertrag, Schlüsselübergabe. Sie sagen einmal Ja — den Rest erledigt das Maklerhaus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     LEIPZIG DISTRICTS
+     =========================================================== -->
+<section class="districts" id="leipzig">
+  <div class="section-number">04 · Leipzig</div>
+  <div class="mega-watermark tr">Leipzig<em>.</em></div>
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow">Stadtteile · Mikrolagen</div>
+      <h2 class="section-title">Leipzig.<br><em>Verstanden.</em></h2>
+    </div>
+    <a href="https://immobilien-rosenberg-leipzig.de/immobilienmakler/marktbericht/" target="_blank" rel="noopener" class="section-link">
+      Vollständiger Marktbericht
+      <svg width="14" height="12" viewBox="0 0 14 12" fill="none">
+        <path d="M1 6H13M13 6L8 1M13 6L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="districts-grid">
+    <a href="objekt.html" class="district">
+      <div class="district-name">Schleußig</div>
+      <div class="district-info">
+        <span>Premium · Familien</span>
+        <span class="price">ab 4.200 €/m²</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="district">
+      <div class="district-name">Südvorstadt</div>
+      <div class="district-info">
+        <span>Szene · Investment</span>
+        <span class="price">ab 3.900 €/m²</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="district">
+      <div class="district-name">Gohlis</div>
+      <div class="district-info">
+        <span>Etabliert · Stabil</span>
+        <span class="price">ab 3.700 €/m²</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="district">
+      <div class="district-name">Connewitz</div>
+      <div class="district-info">
+        <span>Kreativ · Wachstum</span>
+        <span class="price">ab 3.500 €/m²</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="district">
+      <div class="district-name">Markkleeberg</div>
+      <div class="district-info">
+        <span>Umland · Seenland</span>
+        <span class="price">ab 3.200 €/m²</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="district">
+      <div class="district-name">Reudnitz</div>
+      <div class="district-info">
+        <span>Aufstrebend</span>
+        <span class="price">ab 2.900 €/m²</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="district">
+      <div class="district-name">Wiederitzsch</div>
+      <div class="district-info">
+        <span>Junge Familien</span>
+        <span class="price">ab 2.700 €/m²</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="district">
+      <div class="district-name">Taucha</div>
+      <div class="district-info">
+        <span>Eigenheim · Ruhe</span>
+        <span class="price">ab 2.500 €/m²</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===========================================================
+     GALLERY / BILDWELT
+     =========================================================== -->
+<section class="gallery">
+  <div class="gallery-head">
+    <div>
+      <div class="section-eyebrow">Vermarktung in Bildern</div>
+      <h2 class="gallery-title">Wie wir<br><em>inszenieren.</em></h2>
+    </div>
+    <p class="gallery-text">
+      Jede Vermarktung beginnt mit einem <strong>Shooting</strong>. Profi-Fotografie, Drohnen&shy;aufnahmen, ausgeleuchtete Innenräume, atmosphärische Details. Ein Exposé ist für uns ein Magazin — keine Datenbankseite.
+    </p>
+  </div>
+
+  <div class="collage">
+    <a href="objekt.html" class="tile t-1">
+      <div class="tile-caption">
+        Wohnzimmer · Schleußig
+        <span class="accent">Profi-Shooting · Twilight</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="tile t-2">
+      <div class="tile-caption">
+        Küche · Connewitz
+        <span class="accent">Architektur-Fotografie</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="tile t-3">
+      <div class="tile-caption">
+        Detail · Stuck-Decke
+        <span class="accent">Altbau Gründerzeit</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="tile t-4">
+      <div class="tile-caption">
+        Bad · Marmor
+        <span class="accent">Materialdetail</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="tile t-5">
+      <div class="tile-caption">
+        Außenansicht · Gohlis
+        <span class="accent">Drohnen-Perspektive</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="tile t-6">
+      <div class="tile-caption">
+        Salon · Zentrum-Nord
+        <span class="accent">Editorial-Inszenierung</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="tile t-7">
+      <div class="tile-caption">
+        Eingang · Lindenau
+        <span class="accent">Charakter-Detail</span>
+      </div>
+    </a>
+    <a href="objekt.html" class="tile t-8">
+      <div class="tile-caption">
+        Penthouse · Südvorstadt
+        <span class="accent">Lifestyle-Aufnahme</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===========================================================
+     MARKET REPORT - Big numbers as art
+     =========================================================== -->
+<section class="market" id="markt">
+  <div class="section-number">05 · Marktbericht</div>
+  <div class="mega-watermark bl"><em>2026.</em></div>
+  <div class="market-inner">
+    <div class="market-head">
+      <h2 class="market-title">
+        Markt&shy;bericht<br><em>Leipzig 2025.</em>
+      </h2>
+      <p class="market-text">
+        Leipzig bleibt einer der <strong>stabilsten Immobilien&shy;märkte Deutschlands</strong>. Während andere Großstädte nach dem Zinsanstieg deutliche Preiskorrekturen erlebten, zeigt unsere Stadt bemerkens&shy;werte Resilienz — mit leichter Aufwärts&shy;bewegung in begehrten Lagen.
+      </p>
+    </div>
+
+    <figure class="market-figure">
+      <div class="market-big">+<em><span data-count="2.2" data-decimals="1">0</span></em>%</div>
+      <figcaption class="market-caption">
+        Prognostizierte jährliche Preissteigerung in Leipzig <span class="accent">bis 2035</span>
+      </figcaption>
+    </figure>
+
+    <div class="market-quotes">
+      <div class="mini-stat">
+        <div class="mini-stat-num"><em>3,5–<span data-count="4.0" data-decimals="1">0</span></em>%</div>
+        <div class="mini-stat-label">Stabilisierte Bauzinsen mit 10 Jahren Bindung</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-num"><span data-count="130">0</span><em>+</em></div>
+        <div class="mini-stat-label">Erfasste Stadtteile und Umland-Orte mit aktuellen Preistabellen</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-num"><em>2024<br>/25</em></div>
+        <div class="mini-stat-label">Datenbasis aus tatsächlichen Transaktionen — keine Schätzungen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     💎 VALUATION CALCULATOR
+     =========================================================== -->
+<section class="calc" id="rechner">
+  <div class="section-number">06 · Wertermittlung</div>
+  <div class="mega-watermark tr">Wert<em>?</em></div>
+
+  <div class="calc-inner">
+    <div class="calc-head">
+      <div class="section-eyebrow" style="justify-content: center;">Live · Marktdaten Q1 2026</div>
+      <h2 class="calc-title">Was ist Ihre<br>Immobilie <em>jetzt wert?</em></h2>
+      <p class="calc-intro">
+        Sofort­indikation auf Basis von <strong>echten Leipziger Transaktions­preisen 2025/26</strong>, IVD-Marktbericht und Gutachter­ausschuss-Daten. Acht Bewertungs­verfahren, ein Ergebnis. Unverbindlich.
+      </p>
+    </div>
+
+    <div class="calc-grid">
+      <!-- ====== FORM ====== -->
+      <div class="calc-form">
+
+        <!-- Multi-Step Progress -->
+        <div class="calc-progress">
+          <div class="calc-progress-bar">
+            <div class="calc-progress-fill" id="calcProgressFill"></div>
+          </div>
+          <div class="calc-steps-tabs" id="calcTabs">
+            <button class="calc-tab active" data-step="1" type="button"><span class="step-num"><span>1</span></span><span>Eckdaten</span></button>
+            <button class="calc-tab" data-step="2" type="button"><span class="step-num"><span>2</span></span><span>Detail</span></button>
+            <button class="calc-tab" data-step="3" type="button"><span class="step-num"><span>3</span></span><span>Ausstattung</span></button>
+            <button class="calc-tab" data-step="4" type="button"><span class="step-num"><span>4</span></span><span>Bericht</span></button>
+          </div>
+        </div>
+
+        <!-- ============================================
+             STEP 1 — Eckdaten (60% Konfidenz)
+             ============================================ -->
+        <div class="calc-step-group active" data-step="1">
+          <div class="calc-step-header">
+            <h3>Die <em>Eckdaten</em></h3>
+            <p>Drei Angaben genügen für eine erste belastbare Schätzung.</p>
+          </div>
+
+          <div class="calc-quick-tip">
+            💡 <strong>Tipp:</strong> Schon nach diesem Schritt sehen Sie eine Schnell­schätzung rechts. Die folgenden Schritte verfeinern das Ergebnis.
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-step-label">Was möchten Sie bewerten?</div>
+            <div class="calc-toggle">
+              <label><input type="radio" name="type" value="wohnung" checked>🏢 &nbsp;Eigentums&shy;wohnung</label>
+              <label><input type="radio" name="type" value="haus">🏡 &nbsp;Haus</label>
+            </div>
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-step-label">
+              In welchem Stadtteil?
+              <span class="calc-help" data-tip="Stadtteil ist der wichtigste Wertfaktor. Premium-Lagen wie Schleußig erreichen bis zu 5.000 €/m², solide Lagen ab 2.500 €/m².">?</span>
+            </div>
+            <div class="calc-select-wrap">
+              <select class="calc-select" id="calcDistrict">
+                <optgroup label="── Premium-Lagen ──────">
+                  <option value="schleussig" data-etw="4800" data-haus="5200">Schleußig · ⌀ 4.800 €/m²</option>
+                  <option value="waldstrassen" data-etw="4500" data-haus="5000">Waldstraßenviertel · ⌀ 4.500 €/m²</option>
+                  <option value="zentrum" data-etw="4300" data-haus="4600">Zentrum · ⌀ 4.300 €/m²</option>
+                  <option value="gohlis-sued" data-etw="4200" data-haus="4500">Gohlis-Süd · ⌀ 4.200 €/m²</option>
+                  <option value="zentrum-sued" data-etw="4100" data-haus="4300">Zentrum-Süd · ⌀ 4.100 €/m²</option>
+                </optgroup>
+                <optgroup label="── Gefragte Lagen ──────">
+                  <option value="suedvorstadt" data-etw="4000" data-haus="4200" selected>Südvorstadt · ⌀ 4.000 €/m²</option>
+                  <option value="plagwitz" data-etw="3800" data-haus="4000">Plagwitz · ⌀ 3.800 €/m²</option>
+                  <option value="connewitz" data-etw="3600" data-haus="3800">Connewitz · ⌀ 3.600 €/m²</option>
+                  <option value="markkleeberg" data-etw="3300" data-haus="3700">Markkleeberg · ⌀ 3.300 €/m²</option>
+                  <option value="lindenau" data-etw="3200" data-haus="3400">Lindenau · ⌀ 3.200 €/m²</option>
+                </optgroup>
+                <optgroup label="── Solide Lagen ──────">
+                  <option value="reudnitz" data-etw="3000" data-haus="3200">Reudnitz-Thonberg · ⌀ 3.000 €/m²</option>
+                  <option value="gohlis-nord" data-etw="3000" data-haus="3200">Gohlis-Nord · ⌀ 3.000 €/m²</option>
+                  <option value="eutritzsch" data-etw="2800" data-haus="3000">Eutritzsch · ⌀ 2.800 €/m²</option>
+                  <option value="wiederitzsch" data-etw="2700" data-haus="2900">Wiederitzsch · ⌀ 2.700 €/m²</option>
+                  <option value="taucha" data-etw="2600" data-haus="2900">Taucha · ⌀ 2.600 €/m²</option>
+                  <option value="mockau" data-etw="2500" data-haus="2700">Mockau · ⌀ 2.500 €/m²</option>
+                </optgroup>
+                <optgroup label="── Aufstrebend ──────">
+                  <option value="schoenefeld" data-etw="2200" data-haus="2400">Schönefeld · ⌀ 2.200 €/m²</option>
+                  <option value="gruenau" data-etw="2000" data-haus="2200">Grünau · ⌀ 2.000 €/m²</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-step-label">
+              Wohnfläche
+              <span class="calc-step-value"><strong id="areaVal">85</strong>&nbsp;m²</span>
+            </div>
+            <input type="range" class="calc-range" id="calcArea" min="20" max="300" value="85" step="1">
+            <div class="calc-range-track">
+              <span>20 m²</span><span>300 m²</span>
+            </div>
+          </div>
+
+          <div class="calc-nav">
+            <button class="calc-nav-btn primary" type="button" data-next="2">
+              Weiter zu Detail
+              <svg width="14" height="12" viewBox="0 0 14 12" fill="none">
+                <path d="M1 6H13M13 6L8 1M13 6L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================
+             STEP 2 — Detail (80% Konfidenz)
+             ============================================ -->
+        <div class="calc-step-group" data-step="2">
+          <div class="calc-step-header">
+            <h3>Etwas mehr <em>Detail</em></h3>
+            <p>Mit diesen Angaben steigt die Genauigkeit auf rund 80 %.</p>
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-step-label">
+              Anzahl Zimmer
+              <span class="calc-step-value"><strong id="roomsVal">3</strong></span>
+            </div>
+            <input type="range" class="calc-range" id="calcRooms" min="1" max="8" value="3" step="0.5">
+            <div class="calc-range-track">
+              <span>1 Zimmer</span><span>8+ Zimmer</span>
+            </div>
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-step-label">
+              Baujahr
+              <span class="calc-step-value"><strong id="yearVal">1900</strong></span>
+            </div>
+            <input type="range" class="calc-range" id="calcYear" min="1850" max="2026" value="1900" step="1">
+            <div class="calc-range-track">
+              <span>Gründerzeit</span><span>Neubau</span>
+            </div>
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-step-label">
+              Zustand
+              <span class="calc-help" data-tip="Erstklassig = kernsaniert/Neuwertig. Modernisiert = wesentliche Sanierungen in 10 Jahren. Bezugsfertig = Altbau, gepflegt. Renovierungs­bedürftig = Sanierungs­bedarf erkennbar.">?</span>
+            </div>
+            <div class="calc-chips">
+              <label class="calc-chip"><input type="radio" name="condition" value="erstklassig">Erstklassig saniert</label>
+              <label class="calc-chip"><input type="radio" name="condition" value="modernisiert" checked>Gepflegt · modernisiert</label>
+              <label class="calc-chip"><input type="radio" name="condition" value="bezugsfertig">Bezugsfertig</label>
+              <label class="calc-chip"><input type="radio" name="condition" value="renovierungsbeduerftig">Renovierungs­bedürftig</label>
+            </div>
+          </div>
+
+          <div class="calc-nav">
+            <button class="calc-nav-btn back" type="button" data-prev="1">← Zurück</button>
+            <button class="calc-nav-btn primary" type="button" data-next="3">
+              Weiter zu Ausstattung
+              <svg width="14" height="12" viewBox="0 0 14 12" fill="none">
+                <path d="M1 6H13M13 6L8 1M13 6L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================
+             STEP 3 — Ausstattung (92% Konfidenz)
+             ============================================ -->
+        <div class="calc-step-group" data-step="3">
+          <div class="calc-step-header">
+            <h3>Energie &amp; <em>Ausstattung</em></h3>
+            <p>Letzte Details — danach erhalten Sie Ihren persönlichen PDF-Bericht.</p>
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-step-label">
+              Energieeffizienz­klasse
+              <span class="calc-help" data-tip="Steht im Energieausweis. Falls nicht vorhanden: schätzen oder C wählen (Leipziger Durchschnitt). 2026 ist Energieeffizienz preisrelevanter denn je.">?</span>
+            </div>
+            <div class="calc-chips">
+              <label class="calc-chip"><input type="radio" name="energy" value="A+">A+</label>
+              <label class="calc-chip"><input type="radio" name="energy" value="A">A</label>
+              <label class="calc-chip"><input type="radio" name="energy" value="B">B</label>
+              <label class="calc-chip"><input type="radio" name="energy" value="C" checked>C</label>
+              <label class="calc-chip"><input type="radio" name="energy" value="D">D</label>
+              <label class="calc-chip"><input type="radio" name="energy" value="E">E</label>
+              <label class="calc-chip"><input type="radio" name="energy" value="F">F</label>
+              <label class="calc-chip"><input type="radio" name="energy" value="G">G+</label>
+            </div>
+          </div>
+
+          <div class="calc-step">
+            <div class="calc-step-label">Ausstattungs­merkmale</div>
+            <div class="calc-features">
+              <label class="calc-feature">
+                <input type="checkbox" name="balkon" checked>
+                <span class="check"></span>
+                Balkon / Loggia
+              </label>
+              <label class="calc-feature">
+                <input type="checkbox" name="terrasse">
+                <span class="check"></span>
+                Terrasse / Garten
+              </label>
+              <label class="calc-feature">
+                <input type="checkbox" name="aufzug">
+                <span class="check"></span>
+                Aufzug
+              </label>
+              <label class="calc-feature">
+                <input type="checkbox" name="stellplatz">
+                <span class="check"></span>
+                Stellplatz / Tiefgarage
+              </label>
+              <label class="calc-feature">
+                <input type="checkbox" name="keller" checked>
+                <span class="check"></span>
+                Keller
+              </label>
+              <label class="calc-feature">
+                <input type="checkbox" name="denkmal">
+                <span class="check"></span>
+                Denkmal­schutz
+              </label>
+            </div>
+          </div>
+
+          <div class="calc-nav">
+            <button class="calc-nav-btn back" type="button" data-prev="2">← Zurück</button>
+            <button class="calc-nav-btn primary" type="button" data-next="4">
+              PDF-Bericht erhalten
+              <svg width="14" height="12" viewBox="0 0 14 12" fill="none">
+                <path d="M1 6H13M13 6L8 1M13 6L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ============================================
+             STEP 4 — Lead Capture (Reciprocity)
+             ============================================ -->
+        <div class="calc-step-group" data-step="4">
+          <div class="calc-lead" id="calcLeadForm">
+            <div class="calc-lead-icon">✉</div>
+            <h3>Detailbericht <em>per E-Mail</em></h3>
+            <p>
+              Erhalten Sie Ihre vollständige Bewertung als <strong style="color: var(--paper);">PDF</strong> — inkl. Vergleichs­objekte, Verkaufs­strategie und unverbindlicher Marktein­schätzung von Timm Sonnenfeld <em style="font-style: italic;">persönlich</em>.
+            </p>
+
+            <div class="calc-lead-form">
+              <div class="calc-input-row">
+                <input type="text" class="calc-input" id="leadName" placeholder="Vor- und Nachname" autocomplete="name">
+                <input type="tel" class="calc-input" id="leadPhone" placeholder="Telefon (optional)" autocomplete="tel">
+              </div>
+              <input type="email" class="calc-input" id="leadEmail" placeholder="E-Mail-Adresse" autocomplete="email" required>
+
+              <label class="calc-checkbox">
+                <input type="checkbox" id="leadConsent" checked>
+                <span class="check-box"></span>
+                <span>Ich willige ein, dass Rosenberg Immobilien meine Daten zur Bearbeitung dieser Anfrage verwendet. <a href="https://immobilien-rosenberg-leipzig.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></span>
+              </label>
+
+              <button class="calc-cta-btn" type="button" id="leadSubmit" style="margin-top: 8px;">
+                Bewertung jetzt anfordern
+                <svg width="14" height="12" viewBox="0 0 14 12" fill="none">
+                  <path d="M1 6H13M13 6L8 1M13 6L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="calc-trust-row">
+              <span>Kostenlos</span>
+              <span>Unverbindlich</span>
+              <span>In 48 h</span>
+              <span>DSGVO-konform</span>
+            </div>
+          </div>
+
+          <!-- Success state (hidden initially) -->
+          <div class="calc-success" id="calcSuccess" style="display: none;">
+            <div class="calc-success-icon">✓</div>
+            <h3>Sie hören<br><em>sehr bald</em> von uns.</h3>
+            <p>
+              Ihr persönlicher Bewertungs­bericht wird gerade von Hand zusammen­gestellt. <strong>Innerhalb von 48 Stunden</strong> erhalten Sie eine E-Mail von Timm Sonnenfeld direkt.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ====== RESULT ====== -->
+      <div class="calc-result">
+        <div class="calc-result-head">
+          <div class="calc-result-eyebrow"><span class="live"></span>Live-Berechnung · Q1 2026</div>
+        </div>
+
+        <div class="calc-result-body">
+          <!-- Live activity ticker (Social Proof) -->
+          <div class="calc-activity">
+            <span class="dot"></span>
+            <strong id="activeNum">17</strong>&nbsp;Personen führen heute eine Bewertung durch
+          </div>
+
+          <div class="calc-result-label">Geschätzter Marktwert</div>
+          <div class="calc-value-big" id="resultValue">
+            <span class="currency">€</span><span id="resultMain">340.000</span>
+          </div>
+          <div class="calc-value-range">
+            Spanne: <strong id="resultMin">312.800</strong> – <strong id="resultMax">367.200</strong> €
+          </div>
+
+          <!-- Gauge: shows where this value sits in market -->
+          <div class="calc-gauge">
+            <div class="calc-gauge-track">
+              <div class="calc-gauge-fill" id="gaugeFill"></div>
+              <div class="calc-gauge-marker" id="gaugeMarker" style="left: 50%;"></div>
+            </div>
+            <div class="calc-gauge-labels">
+              <div>Markt-Min<strong id="marketMin">1.500 €/m²</strong></div>
+              <div style="text-align: right;">Markt-Max<strong id="marketMax">6.600 €/m²</strong></div>
+            </div>
+          </div>
+
+          <!-- ANCHOR COMPARISON: Without vs With Bidding -->
+          <div class="calc-anchor">
+            <div class="calc-anchor-item">
+              <div class="calc-anchor-label">Ohne Bieter­verfahren</div>
+              <div class="calc-anchor-num">€&nbsp;<span id="anchorWithout">340.000</span></div>
+            </div>
+            <div class="calc-anchor-item">
+              <div class="calc-anchor-label">★ Mit Rosenberg</div>
+              <div class="calc-anchor-num">€&nbsp;<span id="anchorWith">368.560</span></div>
+            </div>
+          </div>
+
+          <!-- LOSS AVERSION: Highlight the difference -->
+          <div class="calc-loss">
+            <strong>Sie würden <span class="amount" id="lossAmount">28.560 €</span> verschenken,</strong>
+            wenn Sie ohne strukturiertes Bieter­verfahren verkaufen — basierend auf dem nachweisbaren Schnitt unserer Klienten 2024/25.
+          </div>
+
+          <div class="calc-confidence">
+            <div class="calc-conf-item">
+              <div class="calc-conf-num"><strong id="psqm">4.000</strong> €/m²</div>
+              <div class="calc-conf-label">Ihr €/m²</div>
+            </div>
+            <div class="calc-conf-item">
+              <div class="calc-conf-num"><em id="confidence">60</em>%</div>
+              <div class="calc-conf-label">Konfidenz</div>
+            </div>
+            <div class="calc-conf-item">
+              <div class="calc-conf-num"><strong id="weeks">4–8</strong></div>
+              <div class="calc-conf-label">Wochen bis Notar</div>
+            </div>
+          </div>
+
+          <div class="calc-cta">
+            <a href="#calcLeadForm" class="calc-cta-btn" id="resultCta">
+              Bewertung als PDF anfordern
+              <svg width="14" height="12" viewBox="0 0 14 12" fill="none">
+                <path d="M1 6H13M13 6L8 1M13 6L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <p class="calc-cta-note">Kostenlos · 8 Bewertungs­verfahren · in 48 h · Keine Verpflichtung</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     TESTIMONIALS
+     =========================================================== -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonial-eyebrow">
+      <span class="stars">★ ★ ★ ★ ★</span>5,0 · Stimmen unserer Eigentümer
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-portraits" aria-hidden="true">
+        <div class="testimonial-portrait" style="background-image: url('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80');"></div>
+        <div class="testimonial-portrait" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80');"></div>
+        <div class="testimonial-portrait" style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80');"></div>
+        <div class="testimonial-portrait" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80');"></div>
+      </div>
+      <p class="testimonial-quote">
+        Das Ergebnis hat unsere Erwartungen <em>bei Weitem übertroffen</em>&nbsp;— neun Prozent über unserem Wunschpreis.
+      </p>
+      <div class="testimonial-attr">
+        Familie Rothbauer<span class="place">Leipzig-Wiederitzsch</span>
+      </div>
+    </div>
+
+    <div class="review-row">
+      <div class="review-item">
+        <div class="review-stars">★ ★ ★ ★ ★</div>
+        <p class="review-text">Bieterverfahren in Echtzeit — als Käufer hatten wir das Gefühl, fair behandelt zu werden. Volle Transparenz.</p>
+        <div class="review-author-row">
+          <div class="review-avatar" style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80');"></div>
+          <div class="review-author">Paolo Bernardi<small>Käufer · Schleußig</small></div>
+        </div>
+      </div>
+      <div class="review-item">
+        <div class="review-stars">★ ★ ★ ★ ★</div>
+        <p class="review-text">Wertermittlung war präzise, der Verkauf reibungslos. Innerhalb von Wochen war alles erledigt.</p>
+        <div class="review-author-row">
+          <div class="review-avatar" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80');"></div>
+          <div class="review-author">Thomas Kubasik<small>Verkäufer · Gohlis</small></div>
+        </div>
+      </div>
+      <div class="review-item">
+        <div class="review-stars">★ ★ ★ ★ ★</div>
+        <p class="review-text">Persönliche Betreuung von der ersten Minute. Hier merkt man, dass Qualität vor Quantität geht.</p>
+        <div class="review-author-row">
+          <div class="review-avatar" style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80');"></div>
+          <div class="review-author">Familie Schmidt<small>Verkäufer · Markkleeberg</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     FOUNDER / TEAM
+     =========================================================== -->
+<section class="founder">
+  <div class="section-number">07 · Geschäftsführung</div>
+  <div class="founder-grid">
+    <div class="founder-img-wrap">
+      <div class="founder-img"></div>
+      <div class="founder-badge">
+        <span>seit</span>
+        <span class="center">2018</span>
+        <span>in Leipzig</span>
+      </div>
+    </div>
+
+    <div class="founder-content">
+      <div class="section-eyebrow">Geschäftsführung</div>
+      <h2 class="founder-name">Timm <em>Sonnenfeld.</em></h2>
+      <div class="founder-role">Geschäftsführer · IHK-zertifiziert · Leipziger</div>
+
+      <p class="founder-text">
+        „Ich bin nicht in Leipzig groß geworden, um Immobilien wie Aktenordner zu verkaufen. Diese Stadt hat Geschichte, Architektur, Persönlichkeit — und genauso behandeln wir jedes Objekt, das uns anvertraut wird."
+      </p>
+      <p class="founder-text">
+        Mit <strong>Rosenberg Immobilien</strong> hat Timm Sonnenfeld ein Maklerhaus aufgebaut, das bewusst auf Größe verzichtet — zugunsten von Tiefe, Persönlichkeit und Ergebnis. Das Team spricht Deutsch, Englisch und Spanisch.
+      </p>
+
+      <div class="founder-meta">
+        <div class="founder-meta-item">
+          <div class="label">Direkt</div>
+          <div class="value">0341&nbsp;489&nbsp;897&nbsp;50</div>
+        </div>
+        <div class="founder-meta-item">
+          <div class="label">Mobil</div>
+          <div class="value">0152&nbsp;045&nbsp;65&nbsp;336</div>
+        </div>
+        <div class="founder-meta-item">
+          <div class="label">Maklerhaus</div>
+          <div class="value">Bosestraße 5,&nbsp;Leipzig</div>
+        </div>
+        <div class="founder-meta-item">
+          <div class="label">Sprachen</div>
+          <div class="value">DE&nbsp;·&nbsp;EN&nbsp;·&nbsp;ES</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================================================
+     CTA
+     =========================================================== -->
+<section class="cta" id="kontakt">
+  <div class="section-number">08 · Beginnen</div>
+  <div class="mega-watermark center">Heute<em>?</em></div>
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Beginnen wir.</div>
+    <h2 class="cta-title">
+      Was ist Ihre<br>Immobilie <em>heute wert?</em>
+    </h2>
+    <p class="cta-text">
+      Kostenlose Wertermittlung mit acht Bewertungs&shy;verfahren. Unverbindlich, präzise, in der Regel innerhalb von 48 Stunden.
+    </p>
+
+    <div class="cta-buttons">
+      <a href="#" class="btn-primary">
+        Wertermittlung starten
+        <svg width="16" height="14" viewBox="0 0 16 14" fill="none">
+          <path d="M1 7H15M15 7L9 1M15 7L9 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="objekt.html" class="btn-ghost">Erst Objekte ansehen</a>
+    </div>
+
+    <div class="cta-divider">
+      <span></span><span>Oder einfach anrufen</span><span></span>
+    </div>
+
+    <a href="tel:034148989750" class="cta-phone">
+      <span class="icon">☎</span>
+      0341&nbsp;489&nbsp;897&nbsp;50
+    </a>
+  </div>
+</section>
+
+<!-- ===========================================================
+     FOOTER
+     =========================================================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Rosenberg <em>Immobilien</em></div>
+        <p class="footer-tag">
+          Das Leipziger Maklerhaus mit WOW-Faktor. Spezialisiert auf Wohnimmobilien — vom Altbau-Juwel bis zum Mehrfamilienhaus.
+        </p>
+        <address class="footer-address">
+          <strong>Rosenberg Immobilien GmbH</strong><br>
+          Bosestraße 5<br>
+          04109 Leipzig<br><br>
+          T &nbsp; <a href="tel:034148989750">0341 489 897 50</a><br>
+          M &nbsp; <a href="tel:015204565336">0152 045 65 336</a><br>
+          E &nbsp; <a href="mailto:info@rosenberg-immobilien-leipzig.de">info@rosenberg-immobilien-leipzig.de</a>
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h4>Leistungen</h4>
+        <ul>
+          <li><a href="#kontakt">Verkauf · Wohnen</a></li>
+          <li><a href="#kontakt">Verkauf · Anlage</a></li>
+          <li><a href="#rechner">Wert&shy;ermittlung</a></li>
+          <li><a href="#verfahren">Bieterverfahren</a></li>
+          <li><a href="objekt.html">Alle Objekte</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Region</h4>
+        <ul>
+          <li><a href="objekt.html">Leipzig Stadt</a></li>
+          <li><a href="objekt.html">Markkleeberg</a></li>
+          <li><a href="objekt.html">Wiederitzsch</a></li>
+          <li><a href="objekt.html">Taucha</a></li>
+          <li><a href="objekt.html">Landkreis Nordsachsen</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Maklerhaus</h4>
+        <ul>
+          <li><a href="#philosophie">Über uns</a></li>
+          <li><a href="#markt">Marktbericht 2026</a></li>
+          <li><a href="#testimonials">Referenzen</a></li>
+          <li><a href="#kontakt">Karriere</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Rosenberg Immobilien GmbH · Leipzig</div>
+      <div>
+        <a href="#">Impressum</a> &nbsp;·&nbsp;
+        <a href="#">Datenschutz</a> &nbsp;·&nbsp;
+        <a href="#">AGB</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav background
+  const nav = document.getElementById('nav');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        if (window.scrollY > 80) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  // Subtle parallax on hero background
+  const heroBg = document.querySelector('.hero-bg');
+  if (heroBg) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight) {
+        heroBg.style.transform = `translateY(${y * 0.3}px) scale(${1 + y * 0.0003})`;
+      }
+    });
+  }
+
+  // Reveal sections on scroll
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.prop, .stat, .step, .district, .mini-stat, .review-item, .tile').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = `opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) ${i * 0.05}s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) ${i * 0.05}s`;
+    observer.observe(el);
+  });
+
+  /* ============================================================
+     ⚡ MADNESS LAYER — krasse Effekte
+     ============================================================ */
+
+  // ---------- 1. Page Load Curtain ----------
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const loader = document.getElementById('loader');
+      if (loader) {
+        loader.classList.add('done');
+        document.body.classList.remove('loading');
+        
+        // ---------- Hero Loaded: Show Cookie Banner ----------
+        const cookieBanner = document.getElementById('cookieBanner');
+        if (cookieBanner && !localStorage.getItem('cookiesAccepted')) {
+          setTimeout(() => {
+            cookieBanner.classList.add('visible');
+          }, 800);
+        }
+      }
+    }, 1800);
+  });
+
+  // Fallback if 'load' is slow
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    if (loader && !loader.classList.contains('done')) {
+      loader.classList.add('done');
+      document.body.classList.remove('loading');
+    }
+  }, 3000);
+
+  // ---------- 2. Custom Cursor ----------
+  const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (isDesktop) {
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    const label = document.getElementById('cursorLabel');
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let dotX = mouseX, dotY = mouseY;
+    let ringX = mouseX, ringY = mouseY;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      // Dot tracks instantly
+      dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+      // Label tracks instantly
+      label.style.transform = `translate(${mouseX}px, ${mouseY - 40}px) translate(-50%, -50%) ${label.classList.contains('show') ? 'scale(1)' : 'scale(0.6)'}`;
+    });
+
+    // Smooth follow for ring
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+      ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Hover states
+    const linkSel = 'a, button, .nav-cta, .btn-primary, .btn-ghost, .section-link, .cta-phone, .nav-links a, .footer-col a, .stat, .step, .district, .gallery-item, .testimonial-portrait';
+    const imageSel = '.prop, .hero-bg, .philo-image, .founder-img-wrap, .gallery-item img';
+
+    document.querySelectorAll(linkSel).forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.classList.add('hover-link');
+        dot.classList.add('hover-link');
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.classList.remove('hover-link');
+        dot.classList.remove('hover-link');
+      });
+    });
+
+    document.querySelectorAll('.prop').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.classList.add('hover-image');
+        dot.classList.add('hover-image');
+        label.textContent = 'Ansehen';
+        label.classList.add('show');
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.classList.remove('hover-image');
+        dot.classList.remove('hover-image');
+        label.classList.remove('show');
+      });
+    });
+
+    document.querySelectorAll('.gallery-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        ring.classList.add('hover-image');
+        dot.classList.add('hover-image');
+        label.textContent = 'Entdecken';
+        label.classList.add('show');
+      });
+      el.addEventListener('mouseleave', () => {
+        ring.classList.remove('hover-image');
+        dot.classList.remove('hover-image');
+        label.classList.remove('show');
+      });
+    });
+  }
+
+  // ---------- 3. Magnetic Buttons ----------
+  if (isDesktop) {
+    document.querySelectorAll('.btn-primary, .btn-ghost, .nav-cta, .sticky-cta').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+        btn.style.transition = 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)';
+      });
+      btn.addEventListener('mouseenter', () => {
+        btn.style.transition = 'transform 0.15s ease';
+      });
+    });
+  }
+
+  // ---------- 4. 3D Tilt on Property Cards ----------
+  if (isDesktop) {
+    document.querySelectorAll('.prop').forEach(prop => {
+      const img = prop.querySelector('.prop-img');
+      prop.addEventListener('mousemove', (e) => {
+        const rect = prop.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        prop.style.transform = `perspective(1500px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) scale(1.015)`;
+        if (img) {
+          img.style.transform = `translateZ(40px) scale(1.04)`;
+        }
+      });
+      prop.addEventListener('mouseleave', () => {
+        prop.style.transform = '';
+        if (img) img.style.transform = '';
+      });
+    });
+  }
+
+  // ---------- 5. Number Counter on Scroll ----------
+  function animateCounter(el, target, duration = 2000, decimals = 0, suffix = '') {
+    const start = performance.now();
+    const startVal = 0;
+    function tick(now) {
+      const t = Math.min((now - start) / duration, 1);
+      // ease-out cubic
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = startVal + (target - startVal) * eased;
+      el.textContent = current.toFixed(decimals).replace('.', ',') + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toString().replace('.', ',') + suffix;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.counted) {
+        entry.target.dataset.counted = '1';
+        const target = parseFloat(entry.target.dataset.count);
+        const decimals = parseInt(entry.target.dataset.decimals || '0');
+        const suffix = entry.target.dataset.suffix || '';
+        animateCounter(entry.target, target, 1800, decimals, suffix);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  // Mark stats as counters and observe
+  document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+  // ---------- 6. Scroll Progress Bar ----------
+  const progressBar = document.getElementById('scrollProgress');
+  const stickyCta = document.getElementById('stickyCta');
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    if (progressBar) progressBar.style.width = progress + '%';
+
+    // Show sticky CTA after hero
+    if (stickyCta) {
+      if (scrollTop > window.innerHeight * 0.8 && scrollTop < docHeight - window.innerHeight * 0.5) {
+        stickyCta.classList.add('visible');
+      } else {
+        stickyCta.classList.remove('visible');
+      }
+    }
+  });
+
+  // ---------- 7. Hero Cursor Spotlight ----------
+  const hero = document.querySelector('.hero');
+  if (hero && isDesktop) {
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      hero.style.setProperty('--mx', x + '%');
+      hero.style.setProperty('--my', y + '%');
+    });
+  }
+
+  // ---------- 8. CTA Cursor Spotlight (same trick) ----------
+  const ctaSection = document.querySelector('.cta');
+  if (ctaSection && isDesktop) {
+    ctaSection.style.setProperty('--mx', '50%');
+    ctaSection.style.setProperty('--my', '50%');
+    ctaSection.addEventListener('mousemove', (e) => {
+      const rect = ctaSection.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      ctaSection.style.setProperty('--mx', x + '%');
+      ctaSection.style.setProperty('--my', y + '%');
+    });
+  }
+
+  // ---------- 9. Mega Watermark Parallax ----------
+  const watermarks = document.querySelectorAll('.mega-watermark');
+  let scrollY = 0;
+  function updateWatermarks() {
+    scrollY = window.scrollY;
+    watermarks.forEach((wm, i) => {
+      const rect = wm.parentElement.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const offset = (window.innerHeight / 2 - center) * 0.15;
+      const baseTransform = wm.classList.contains('center')
+        ? 'translate(-50%, -50%)'
+        : (wm.classList.contains('tr') ? 'rotate(-4deg)' : '');
+      wm.style.transform = `${baseTransform} translateY(${offset}px)`;
+    });
+    requestAnimationFrame(updateWatermarks);
+  }
+  if (isDesktop) updateWatermarks();
+
+  // ---------- 10. Reveal Curtain on scroll for images ----------
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.philo-image, .founder-img-wrap, .prop-img').forEach(el => {
+    el.classList.add('reveal-img');
+    revealObserver.observe(el);
+  });
+
+  // ---------- 11. Hero Headline Char Hover Hover Magic ----------
+  document.querySelectorAll('.hero-headline .word').forEach(word => {
+    word.addEventListener('mouseenter', () => {
+      word.style.transition = 'font-variation-settings 0.4s ease, transform 0.4s ease';
+      word.style.transform = 'scale(1.02)';
+    });
+    word.addEventListener('mouseleave', () => {
+      word.style.transform = '';
+    });
+  });
+
+  // ---------- 12. Add subtle floating numerals to philo ----------
+  const philoContent = document.querySelectorAll('.philosophy .philo-grid > div');
+  if (philoContent[2]) {
+    const num = document.createElement('div');
+    num.className = 'philo-floating-num';
+    num.innerHTML = '01';
+    philoContent[2].style.position = 'relative';
+    philoContent[2].appendChild(num);
+  }
+
+  // ---------- 13. Smooth-scroll override for anchor links ----------
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href === '#' || href.length <= 1) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const targetY = target.getBoundingClientRect().top + window.scrollY - 60;
+      // Custom smooth scroll with easing
+      const startY = window.scrollY;
+      const distance = targetY - startY;
+      const duration = Math.min(Math.abs(distance) * 0.6, 1400);
+      const startTime = performance.now();
+      function scrollStep(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        window.scrollTo(0, startY + distance * eased);
+        if (t < 1) requestAnimationFrame(scrollStep);
+      }
+      requestAnimationFrame(scrollStep);
+    });
+  });
+
+  // ---------- 14. Founder image: subtle mouse-tilt ----------
+  const founderImgWrap = document.querySelector('.founder-img-wrap');
+  if (founderImgWrap && isDesktop) {
+    const img = founderImgWrap.querySelector('.founder-img');
+    founderImgWrap.addEventListener('mousemove', (e) => {
+      const rect = founderImgWrap.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      img.style.transform = `scale(1.03) translate(${x * 12}px, ${y * 12}px)`;
+    });
+    founderImgWrap.addEventListener('mouseleave', () => {
+      img.style.transform = '';
+    });
+  }
+
+  // ---------- 15. District: cursor-tracked image follow ----------
+  if (isDesktop) {
+    document.querySelectorAll('.district').forEach(district => {
+      district.addEventListener('mousemove', (e) => {
+        const rect = district.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const before = district.style;
+        district.style.setProperty('--tx', `${x * 8}px`);
+        district.style.setProperty('--ty', `${y * 8}px`);
+        const name = district.querySelector('.district-name');
+        if (name) name.style.transform = `translate(${x * 6}px, ${y * 4}px)`;
+      });
+      district.addEventListener('mouseleave', () => {
+        const name = district.querySelector('.district-name');
+        if (name) name.style.transform = '';
+      });
+    });
+  }
+
+  // ---------- 16. Hero parallax (refined) ----------
+  // Disable old parallax and use a more refined version
+  const heroContent = document.querySelector('.hero-content');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y < window.innerHeight && heroContent) {
+      heroContent.style.transform = `translateY(${y * 0.15}px)`;
+      heroContent.style.opacity = `${1 - y / (window.innerHeight * 0.8)}`;
+    }
+  });
+
+  /* ============================================================
+     💎 VALUATION CALCULATOR — Live engine
+     Based on Q1 2026 Leipzig market data
+     ============================================================ */
+
+  // ---------- Market constants (Q1 2026) ----------
+  const MARKET = {
+    leipzigAvgEtw: 3303,    // €/m² (Engel & Völkers Q1 2026)
+    leipzigAvgHaus: 3568,   // €/m² (Engel & Völkers Q1 2026)
+    minEtw: 1473,           // €/m² (lowest in Leipzig)
+    maxEtw: 6600,           // €/m² (premium new-build)
+    minHaus: 2061,
+    maxHaus: 7057,
+    bidderBonus: 1.084,     // +8,4% Rosenberg average
+  };
+
+  // ---------- Multipliers ----------
+  const CONDITION = {
+    erstklassig: 1.18,
+    modernisiert: 1.05,
+    bezugsfertig: 1.00,
+    renovierungsbeduerftig: 0.78,
+  };
+
+  const ENERGY = {
+    'A+': 1.10, 'A': 1.07, 'B': 1.03, 'C': 1.00,
+    'D': 0.95, 'E': 0.89, 'F': 0.83, 'G': 0.76,
+  };
+
+  function yearFactor(year) {
+    if (year < 1900) return 0.96;
+    if (year < 1920) return 1.05;  // Gründerzeit Premium
+    if (year < 1945) return 0.92;
+    if (year < 1970) return 0.82;  // Plattenbau era
+    if (year < 1990) return 0.88;
+    if (year < 2010) return 0.98;
+    if (year < 2020) return 1.04;
+    return 1.10;                    // Neubau / KfW
+  }
+
+  function areaFactor(area, type) {
+    // Smaller units typically have higher €/m², larger ones lower
+    if (type === 'wohnung') {
+      if (area < 35) return 1.08;
+      if (area < 60) return 1.03;
+      if (area < 100) return 1.00;
+      if (area < 140) return 0.97;
+      return 0.94;
+    } else {
+      if (area < 100) return 1.05;
+      if (area < 160) return 1.00;
+      if (area < 220) return 0.96;
+      return 0.92;
+    }
+  }
+
+  const FEATURE_BONUS = {
+    balkon: 0.025,
+    terrasse: 0.04,
+    aufzug: 0.02,
+    stellplatz: 0.025,
+    keller: 0.01,
+    denkmal: 0.03,  // can lower or raise — assume positive for charm
+  };
+
+  // ---------- DOM refs ----------
+  const $ = (id) => document.getElementById(id);
+  const calcDistrict = $('calcDistrict');
+  const calcArea = $('calcArea');
+  const calcRooms = $('calcRooms');
+  const calcYear = $('calcYear');
+  const areaVal = $('areaVal');
+  const roomsVal = $('roomsVal');
+  const yearVal = $('yearVal');
+  const resultMain = $('resultMain');
+  const resultMin = $('resultMin');
+  const resultMax = $('resultMax');
+  const resultValue = $('resultValue');
+  const bidderValue = $('bidderValue');
+  const psqm = $('psqm');
+  const confidence = $('confidence');
+  const gaugeFill = $('gaugeFill');
+  const gaugeMarker = $('gaugeMarker');
+  const marketMin = $('marketMin');
+  const marketMax = $('marketMax');
+
+  // ---------- Range slider fill (visual progress) ----------
+  function updateRangeFill(input) {
+    const min = parseFloat(input.min);
+    const max = parseFloat(input.max);
+    const val = parseFloat(input.value);
+    const pct = ((val - min) / (max - min)) * 100;
+    input.style.setProperty('--fill', pct + '%');
+    input.style.background = `linear-gradient(90deg, var(--gold) 0%, var(--gold-soft) ${pct}%, rgba(244,238,226,0.10) ${pct}%)`;
+  }
+
+  // ---------- Main calculation ----------
+  let prevValue = 0;
+
+  function calculate() {
+    const type = document.querySelector('input[name="type"]:checked').value;
+    const districtOpt = calcDistrict.options[calcDistrict.selectedIndex];
+    const baseEtw = parseFloat(districtOpt.dataset.etw);
+    const baseHaus = parseFloat(districtOpt.dataset.haus);
+    const basePrice = type === 'wohnung' ? baseEtw : baseHaus;
+
+    const area = parseInt(calcArea.value);
+    const year = parseInt(calcYear.value);
+    const condition = document.querySelector('input[name="condition"]:checked').value;
+    const energy = document.querySelector('input[name="energy"]:checked').value;
+
+    // Feature bonuses
+    let featureBonus = 0;
+    Object.keys(FEATURE_BONUS).forEach(key => {
+      const cb = document.querySelector(`input[name="${key}"]`);
+      if (cb && cb.checked) featureBonus += FEATURE_BONUS[key];
+    });
+
+    // Compute
+    const adjustedPrice = basePrice
+      * CONDITION[condition]
+      * ENERGY[energy]
+      * yearFactor(year)
+      * areaFactor(area, type)
+      * (1 + featureBonus);
+
+    const totalValue = Math.round(adjustedPrice * area);
+    const minValue = Math.round(totalValue * 0.92);
+    const maxValue = Math.round(totalValue * 1.08);
+    const bidderTotal = Math.round(totalValue * MARKET.bidderBonus);
+    const pricePerSqm = Math.round(adjustedPrice);
+
+    // Update DOM with smooth counter
+    animateNumber(resultMain, prevValue, totalValue, 800, formatPrice);
+    animateNumber(resultMin, parseFormatted(resultMin.textContent), minValue, 600, formatPrice);
+    animateNumber(resultMax, parseFormatted(resultMax.textContent), maxValue, 600, formatPrice);
+    animateNumber(bidderValue, parseFormatted(bidderValue.textContent), bidderTotal, 800, formatPrice);
+    animateNumber(psqm, parseFormatted(psqm.textContent), pricePerSqm, 600, formatPrice);
+
+    prevValue = totalValue;
+
+    // Flash animation
+    resultValue.classList.remove('flash');
+    void resultValue.offsetWidth; // trigger reflow
+    resultValue.classList.add('flash');
+
+    // Confidence: based on current step + quality penalty
+    const baseConfByStep = { 1: 60, 2: 80, 3: 92, 4: 92 };
+    let conf = baseConfByStep[(typeof currentStep !== 'undefined' ? currentStep : 1)] || 60;
+    if (area > 200 || area < 30) conf -= 4;
+    if (year < 1900) conf -= 3;
+    if (condition === 'renovierungsbeduerftig') conf -= 3;
+    if (energy === 'F' || energy === 'G') conf -= 2;
+    confidence.textContent = Math.max(55, Math.min(94, conf));
+
+    // Gauge: position the marker by where pricePerSqm sits in the city range
+    const min = type === 'wohnung' ? MARKET.minEtw : MARKET.minHaus;
+    const max = type === 'wohnung' ? MARKET.maxEtw : MARKET.maxHaus;
+    const pos = Math.min(100, Math.max(0, ((pricePerSqm - min) / (max - min)) * 100));
+    gaugeFill.style.width = pos + '%';
+    gaugeMarker.style.left = pos + '%';
+    marketMin.textContent = formatPrice(min) + ' €/m²';
+    marketMax.textContent = formatPrice(max) + ' €/m²';
+
+    // ANCHOR + LOSS AVERSION display
+    const anchorWithout = document.getElementById('anchorWithout');
+    const anchorWith = document.getElementById('anchorWith');
+    if (anchorWithout) anchorWithout.textContent = formatPrice(totalValue);
+    if (anchorWith) anchorWith.textContent = formatPrice(bidderTotal);
+
+    const lossAmount = bidderTotal - totalValue;
+    const lossEl = document.getElementById('lossAmount');
+    if (lossEl) lossEl.textContent = formatPrice(lossAmount) + ' €';
+  }
+
+  // ---------- Helpers ----------
+  function formatPrice(n) {
+    return Math.round(n).toLocaleString('de-DE');
+  }
+
+  function parseFormatted(s) {
+    return parseInt(String(s).replace(/\./g, '').replace(/[^0-9]/g, '')) || 0;
+  }
+
+  function animateNumber(el, from, to, duration, formatter) {
+    const start = performance.now();
+    function tick(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = from + (to - from) * eased;
+      el.textContent = formatter(current);
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = formatter(to);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ---------- Wire up inputs ----------
+  function wireCalculator() {
+    if (!calcDistrict) return;
+
+    [calcArea, calcRooms, calcYear].forEach(input => {
+      updateRangeFill(input);
+      input.addEventListener('input', () => {
+        if (input === calcArea) areaVal.textContent = input.value;
+        if (input === calcRooms) roomsVal.textContent = input.value;
+        if (input === calcYear) yearVal.textContent = input.value;
+        updateRangeFill(input);
+        calculate();
+      });
+    });
+
+    calcDistrict.addEventListener('change', calculate);
+
+    // Radio + checkbox listeners
+    document.querySelectorAll('input[name="type"], input[name="condition"], input[name="energy"]').forEach(inp => {
+      inp.addEventListener('change', calculate);
+    });
+    document.querySelectorAll('.calc-feature input[type="checkbox"]').forEach(inp => {
+      inp.addEventListener('change', calculate);
+    });
+
+    // Initial run
+    calculate();
+  }
+
+  wireCalculator();
+
+  /* ============================================================
+     🎯 MULTI-STEP CALCULATOR + LEAD CAPTURE
+     ============================================================ */
+
+  let currentStep = 1;
+  let highestStepReached = 1;
+
+  function showStep(step) {
+    currentStep = step;
+    if (step > highestStepReached) highestStepReached = step;
+
+    // Update tabs
+    document.querySelectorAll('.calc-tab').forEach(tab => {
+      const s = parseInt(tab.dataset.step);
+      tab.classList.toggle('active', s === step);
+      tab.classList.toggle('completed', s < highestStepReached && s !== step);
+    });
+
+    // Update step groups
+    document.querySelectorAll('.calc-step-group').forEach(group => {
+      group.classList.toggle('active', parseInt(group.dataset.step) === step);
+    });
+
+    // Update progress bar (33%, 66%, 99%, 100%)
+    const pf = document.getElementById('calcProgressFill');
+    const widths = { 1: '25%', 2: '50%', 3: '75%', 4: '100%' };
+    if (pf) pf.style.width = widths[step] || '25%';
+
+    // Recalculate to update step-based confidence
+    if (typeof calculate === 'function') {
+      calculate();
+    }
+
+    // Smooth scroll to top of form on mobile
+    if (window.innerWidth < 1100) {
+      document.querySelector('.calc-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Tab buttons
+  document.querySelectorAll('.calc-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const step = parseInt(tab.dataset.step);
+      // Only allow going to steps already reached or the next one
+      if (step <= highestStepReached + 1) {
+        showStep(step);
+      }
+    });
+  });
+
+  // Next/Back buttons
+  document.querySelectorAll('[data-next]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = parseInt(btn.dataset.next);
+      showStep(next);
+    });
+  });
+
+  document.querySelectorAll('[data-prev]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const prev = parseInt(btn.dataset.prev);
+      showStep(prev);
+    });
+  });
+
+  // Result CTA → jump to step 4
+  const resultCta = document.getElementById('resultCta');
+  if (resultCta) {
+    resultCta.addEventListener('click', (e) => {
+      e.preventDefault();
+      showStep(4);
+      // Scroll calculator into view
+      document.getElementById('rechner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  /* ============================================================
+     LIVE ACTIVITY TICKER — random + plausible
+     ============================================================ */
+  const activeNum = document.getElementById('activeNum');
+  if (activeNum) {
+    function tickActivity() {
+      const hour = new Date().getHours();
+      // More activity during day, less at night
+      let base = 8;
+      if (hour >= 9 && hour <= 21) base = 14 + Math.floor(Math.random() * 12);
+      else base = 4 + Math.floor(Math.random() * 6);
+      activeNum.textContent = base;
+    }
+    tickActivity();
+    setInterval(tickActivity, 18000); // refresh every 18s
+  }
+
+  /* ============================================================
+     LEAD CAPTURE FORM
+     ============================================================ */
+  const leadSubmit = document.getElementById('leadSubmit');
+  const leadForm = document.getElementById('calcLeadForm');
+  const leadSuccess = document.getElementById('calcSuccess');
+
+  if (leadSubmit) {
+    leadSubmit.addEventListener('click', () => {
+      const email = document.getElementById('leadEmail');
+      const consent = document.getElementById('leadConsent');
+
+      // Validate email
+      const emailVal = email.value.trim();
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+      if (!emailValid) {
+        email.classList.add('error');
+        email.focus();
+        return;
+      }
+      if (!consent.checked) {
+        consent.parentElement.style.color = 'var(--rust)';
+        return;
+      }
+
+      email.classList.remove('error');
+      // Show success state
+      if (leadForm && leadSuccess) {
+        leadForm.style.display = 'none';
+        leadSuccess.style.display = 'block';
+      }
+
+      // Mark step 4 as completed visually
+      document.querySelector('[data-step="4"]')?.classList.add('completed');
+    });
+
+    // Clear error on type
+    document.getElementById('leadEmail')?.addEventListener('input', (e) => {
+      e.target.classList.remove('error');
+    });
+  }
+
+  /* ============================================================
+     MOBILE NAV — hamburger + drawer
+     ============================================================ */
+  const navBurger = document.getElementById('navBurger');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+
+  function closeDrawer() {
+    navBurger?.classList.remove('open');
+    mobileDrawer?.classList.remove('open');
+    drawerOverlay?.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function openDrawer() {
+    navBurger?.classList.add('open');
+    mobileDrawer?.classList.add('open');
+    drawerOverlay?.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  if (navBurger) {
+    navBurger.addEventListener('click', () => {
+      if (navBurger.classList.contains('open')) closeDrawer();
+      else openDrawer();
+    });
+  }
+
+  drawerOverlay?.addEventListener('click', closeDrawer);
+
+  document.querySelectorAll('[data-close-drawer]').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // ---------- Close drawer on Escape ----------
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mobileDrawer?.classList.contains('open')) {
+      closeDrawer();
+    }
+  });
+
+</script>
+
+<!-- ============================================================
+     🍪 COOKIE BANNER HTML
+     ============================================================ -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-content">
+    <h4>Datenschutz & Cookies</h4>
+    <p>
+      Wir nutzen Cookies, um unsere Webseite für Sie optimal zu gestalten und fortlaufend zu verbessern. 
+      Indem Sie auf „Akzeptieren“ klicken, stimmen Sie der Verwendung von Cookies zu.
+    </p>
+  </div>
+  <div class="cookie-actions">
+    <button class="btn-cookie primary" id="acceptCookies">Akzeptieren</button>
+    <button class="btn-cookie ghost" id="rejectCookies">Ablehnen</button>
+    <a href="/datenschutz/" class="btn-cookie ghost" style="text-align: center; line-height: 1.2;">Details</a>
+  </div>
+</div>
+
+<!-- ============================================================
+     ♿ ACCESSIBILITY AID HTML
+     ============================================================ -->
+<button class="a11y-toggle" id="a11yToggle" aria-label="Bedienungshilfe öffnen">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M12 8v8M8 12h8"></path>
+  </svg>
+</button>
+
+<div class="a11y-panel" id="a11yPanel">
+  <h4>Bedienungs­hilfe</h4>
+  
+  <div class="a11y-row">
+    <span class="a11y-label">Hoher Kontrast</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleContrast">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="a11y-row">
+    <span class="a11y-label">Große Schriftstärke</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleText">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="a11y-row">
+    <span class="a11y-label">Animationen stoppen</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleAnimation">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="a11y-row">
+    <span class="a11y-label">Links hervorheben</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleLinks">
+      <span class="slider"></span>
+    </label>
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     🍪 COOKIE BANNER LOGIC (triggered by loader)
+     ============================================================ */
+  const cookieBanner = document.getElementById('cookieBanner');
+  const acceptCookies = document.getElementById('acceptCookies');
+  const rejectCookies = document.getElementById('rejectCookies');
+
+  acceptCookies?.addEventListener('click', () => {
+    localStorage.setItem('cookiesAccepted', 'true');
+    cookieBanner.classList.remove('visible');
+  });
+
+  rejectCookies?.addEventListener('click', () => {
+    localStorage.setItem('cookiesAccepted', 'false');
+    cookieBanner.classList.remove('visible');
+  });
+
+  /* ============================================================
+     ♿ ACCESSIBILITY AID LOGIC
+     ============================================================ */
+  const a11yToggle = document.getElementById('a11yToggle');
+  const a11yPanel = document.getElementById('a11yPanel');
+
+  a11yToggle?.addEventListener('click', () => {
+    a11yPanel.classList.toggle('open');
+  });
+
+  // Close panel on click outside
+  document.addEventListener('click', (e) => {
+    if (a11yPanel.classList.contains('open') && !a11yPanel.contains(e.target) && !a11yToggle.contains(e.target)) {
+      a11yPanel.classList.remove('open');
+    }
+  });
+
+  // Toggles
+  function setupA11yToggle(id, className) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    
+    // Load state
+    if (localStorage.getItem(id) === 'true') {
+      el.checked = true;
+      document.body.classList.add(className);
+    }
+
+    el.addEventListener('change', () => {
+      const active = el.checked;
+      document.body.classList.toggle(className, active);
+      localStorage.setItem(id, active);
+    });
+  }
+
+  setupA11yToggle('toggleContrast', 'high-contrast');
+  setupA11yToggle('toggleText', 'large-text');
+  setupA11yToggle('toggleAnimation', 'stop-animations');
+  setupA11yToggle('toggleLinks', 'highlight-links');
+
+</script>
+</body>
+</html>

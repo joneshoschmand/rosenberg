@@ -1,0 +1,2983 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alle Objekte · Rosenberg Immobilien Leipzig — 174 aktuelle Immobilien</title>
+<meta name="description" content="Sämtliche aktuelle Immobilien-Angebote von Rosenberg Immobilien in Leipzig und Region. Wohnungen, Häuser, Kapitalanlagen — Live-Filter, sortierbar, mit aktuellen Preisen Q1 2026." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:        #0E0E0C;
+  --ink-2:     #16140F;
+  --ink-3:     #1F1C16;
+  --paper:    #F4EEE2;
+  --paper-2: #EAE2D2;
+  --paper-3:  #D9CFB9;
+  --gold:    #C8A468;
+  --gold-2:  #B8956A;
+  --gold-soft: #D4B57E;
+  --warm:    #F2EDE0;
+  --rust:   #8B5A3C;
+  --green:   #6B8E5C;
+  --line:   rgba(244, 238, 226, 0.12);
+  --line-dark: rgba(14, 14, 12, 0.10);
+
+  --font-display: 'Fraunces', 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --easing-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--ink);
+  color: var(--warm);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--gold); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; }
+
+/* Film grain */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.7'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* ========================== LOADER ========================== */
+body.loading { overflow: hidden; }
+
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+  transition: clip-path 1.4s cubic-bezier(0.76, 0, 0.24, 1) 0.4s, opacity 0.4s ease 1.6s;
+  clip-path: inset(0 0 0 0);
+}
+.loader.done {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-mark {
+  font-family: var(--font-display);
+  font-size: clamp(60px, 14vw, 200px);
+  font-weight: 200;
+  color: var(--paper);
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 144;
+  display: flex;
+  gap: 0.05em;
+  line-height: 0.85;
+}
+.loader-mark span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(120%);
+  animation: loaderChar 0.8s var(--easing-out) forwards;
+}
+.loader-mark span:nth-child(1) { animation-delay: 0.1s; }
+.loader-mark span:nth-child(2) { animation-delay: 0.18s; }
+.loader-mark span:nth-child(3) { animation-delay: 0.26s; }
+.loader-mark span:nth-child(4) { animation-delay: 0.34s; }
+.loader-mark span:nth-child(5) { animation-delay: 0.42s; }
+.loader-mark span:nth-child(6) { animation-delay: 0.50s; }
+.loader-mark span:nth-child(7) { animation-delay: 0.58s; }
+.loader-mark span em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+.loader-pct {
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  font-weight: 500;
+  opacity: 0;
+  animation: loaderFade 0.4s ease 0.5s forwards;
+}
+@keyframes loaderChar { to { opacity: 1; transform: translateY(0); } }
+@keyframes loaderFade { to { opacity: 1; } }
+
+/* ========================== CUSTOM CURSOR ========================== */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: none; }
+  a, button, input, select, .prop-card, [role="button"] { cursor: none; }
+
+  .cursor-dot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 6px; height: 6px;
+    background: var(--paper);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+  .cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    width: 36px; height: 36px;
+    border: 1px solid var(--paper);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99997;
+    transform: translate(-50%, -50%);
+    transition: width 0.4s var(--easing-out), height 0.4s var(--easing-out), border-color 0.3s ease, background 0.3s ease;
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+  .cursor-dot.hover-link { opacity: 0; }
+  .cursor-ring.hover-link {
+    width: 60px; height: 60px;
+    border-color: var(--gold-soft);
+    background: rgba(200, 164, 104, 0.10);
+  }
+  .cursor-ring.hover-card {
+    width: 110px; height: 110px;
+    background: var(--gold);
+    border-color: var(--gold);
+  }
+  .cursor-dot.hover-card { opacity: 0; }
+
+  .cursor-label {
+    position: fixed;
+    top: 0; left: 0;
+    transform: translate(-50%, -50%) scale(0.6);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+    white-space: nowrap;
+  }
+  .cursor-label.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (hover: none) {
+  .cursor-dot, .cursor-ring, .cursor-label { display: none !important; }
+  body { cursor: auto !important; }
+}
+
+/* ========================== NAV ========================== */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.4s var(--easing-out);
+  background: rgba(14, 14, 12, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.nav-logo .mark {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-size: 0.7em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  position: relative;
+  font-weight: 500;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold-soft);
+  transition: width 0.4s var(--easing-out);
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--gold-soft); }
+.nav-links a.active::after { width: 100%; background: var(--gold-soft); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.3s var(--easing-out);
+  border: 1px solid var(--gold);
+  isolation: isolate;
+  box-shadow: 0 4px 16px rgba(200, 164, 104, 0.25);
+}
+.nav-cta:hover {
+  background: var(--gold-soft);
+  border-color: var(--gold-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(200, 164, 104, 0.4);
+}
+.nav-links a.nav-cta::after { display: none; }
+
+/* Mobile burger */
+.nav-burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: rgba(244, 238, 226, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 101;
+}
+.nav-burger span {
+  position: absolute;
+  width: 18px;
+  height: 1.5px;
+  background: var(--paper);
+  transition: all 0.4s var(--easing-out);
+  border-radius: 2px;
+}
+.nav-burger span:nth-child(1) { transform: translateY(-4px); }
+.nav-burger span:nth-child(2) { transform: translateY(4px); }
+.nav-burger.open span:nth-child(1) { transform: rotate(45deg); background: var(--gold-soft); }
+.nav-burger.open span:nth-child(2) { transform: rotate(-45deg); background: var(--gold-soft); }
+
+/* ========================== PAGE HEADER ========================== */
+.page-header {
+  padding: 140px 40px 60px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--ink-2) 0%, var(--ink) 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(200, 164, 104, 0.10), transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(139, 90, 60, 0.06), transparent 50%);
+  pointer-events: none;
+}
+
+.page-header-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+.breadcrumb a:hover { color: var(--gold-soft); }
+
+.breadcrumb-arrow {
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.page-title-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 60px;
+  align-items: end;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(48px, 7vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+  font-variation-settings: "opsz" 144;
+}
+
+.page-title em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-weight: 400;
+}
+
+.page-meta {
+  text-align: right;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  line-height: 1.8;
+}
+
+.page-meta .num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 48px;
+  color: var(--gold-soft);
+  display: block;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  line-height: 1;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+/* District chips at top */
+.district-row {
+  margin-top: 48px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.district-chip {
+  padding: 8px 14px;
+  background: rgba(244, 238, 226, 0.05);
+  border: 1px solid var(--line);
+  color: var(--paper-3);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.district-chip:hover {
+  background: rgba(200, 164, 104, 0.10);
+  border-color: var(--gold-soft);
+  color: var(--paper);
+}
+
+.district-chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ========================== STICKY FILTER BAR ========================== */
+.filter-bar {
+  position: sticky;
+  top: 73px;
+  z-index: 50;
+  background: rgba(14, 14, 12, 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 40px;
+  transition: all 0.3s ease;
+}
+
+.filter-bar-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-search {
+  position: relative;
+  flex-grow: 1;
+  max-width: 280px;
+}
+
+.filter-search input {
+  width: 100%;
+  background: rgba(14, 14, 12, 0.5);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  padding: 10px 16px 10px 40px;
+  font-family: inherit;
+  font-size: 13px;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+.filter-search input::placeholder { color: var(--paper-3); }
+.filter-search input:focus {
+  outline: none;
+  border-color: var(--gold-soft);
+  background: rgba(14, 14, 12, 0.8);
+}
+
+.filter-search::before {
+  content: "⌕";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold-soft);
+  font-size: 16px;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba(14, 14, 12, 0.5);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.filter-btn:hover {
+  border-color: var(--gold-soft);
+  background: rgba(200, 164, 104, 0.08);
+}
+.filter-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+}
+.filter-btn .count {
+  background: rgba(255,255,255,0.2);
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.filter-btn.active .count {
+  background: var(--ink);
+  color: var(--gold);
+}
+
+.filter-controls-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.filter-sort {
+  background: rgba(14, 14, 12, 0.5);
+  border: 1px solid var(--line);
+  color: var(--paper);
+  padding: 10px 32px 10px 16px;
+  font-family: inherit;
+  font-size: 12px;
+  border-radius: 999px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%23D4B57E' d='M5 6L0 0h10z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.filter-sort:hover, .filter-sort:focus {
+  border-color: var(--gold-soft);
+  outline: none;
+}
+.filter-sort option {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.view-toggle {
+  display: flex;
+  gap: 4px;
+  background: rgba(14, 14, 12, 0.5);
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 999px;
+}
+.view-toggle button {
+  background: transparent;
+  border: none;
+  color: var(--paper-3);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+.view-toggle button:hover { color: var(--paper); }
+.view-toggle button.active {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* Active filter chips display */
+.active-filters {
+  max-width: 1500px;
+  margin: 16px auto 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.active-filters:empty { display: none; }
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
+  background: rgba(200, 164, 104, 0.10);
+  border: 1px solid var(--gold-soft);
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  animation: pillIn 0.3s var(--easing-out);
+}
+
+.filter-pill button {
+  background: var(--gold-soft);
+  color: var(--ink);
+  border: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+.filter-pill button:hover { background: var(--paper); }
+
+.filter-clear-all {
+  background: none;
+  border: none;
+  color: var(--gold-soft);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--gold-soft);
+  border-radius: 0;
+  transition: color 0.3s ease;
+}
+.filter-clear-all:hover { color: var(--paper); }
+
+@keyframes pillIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ========================== PRICE RANGE SLIDER ========================== */
+.price-range-modal {
+  position: absolute;
+  top: 100%;
+  margin-top: 12px;
+  background: var(--ink);
+  border: 1px solid var(--gold-soft);
+  border-radius: 12px;
+  padding: 24px;
+  width: 320px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  z-index: 60;
+  display: none;
+}
+.price-range-modal.open { display: block; animation: pillIn 0.3s var(--easing-out); }
+
+.price-range-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  font-weight: 500;
+}
+
+.price-range-label strong {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--gold-soft);
+  letter-spacing: 0;
+  text-transform: none;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 500;
+}
+
+.dual-range {
+  position: relative;
+  height: 40px;
+}
+
+.dual-range-track {
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  height: 4px;
+  background: rgba(244, 238, 226, 0.10);
+  border-radius: 999px;
+  transform: translateY(-50%);
+}
+
+.dual-range-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(200, 164, 104, 0.4);
+}
+
+.dual-range input[type="range"] {
+  position: absolute;
+  top: 50%;
+  left: 0; right: 0;
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+
+.dual-range input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  background: var(--paper);
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(200, 164, 104, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.dual-range input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.dual-range input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--paper);
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(200, 164, 104, 0.4);
+  cursor: pointer;
+}
+
+/* ========================== RESULTS BAR ========================== */
+.results-bar {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 32px 40px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--line);
+}
+
+.results-count {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+}
+
+.results-count em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-size: 32px;
+}
+
+.results-info {
+  font-size: 11px;
+  color: var(--paper-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ========================== PROPERTY GRID ========================== */
+.props-section {
+  padding: 32px 40px 80px;
+  background: var(--ink);
+}
+
+.props-list {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.props-list.list-view {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* ========================== PROPERTY CARD (GRID) ========================== */
+.prop-card {
+  position: relative;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: all 0.5s var(--easing-out);
+  transform-style: preserve-3d;
+  perspective: 1500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.prop-card:hover {
+  border-color: var(--gold-soft);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4),
+              0 0 32px rgba(200, 164, 104, 0.10);
+}
+
+.prop-card-img {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.prop-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.92) saturate(0.92);
+  transition: all 0.7s var(--easing-out);
+  display: block;
+}
+
+.prop-card:hover .prop-card-img img {
+  transform: scale(1.05);
+  filter: brightness(1.05) saturate(1.05);
+}
+
+.prop-card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.prop-card-badge {
+  padding: 5px 11px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 4px;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.prop-card-badge.verfuegbar { background: var(--green); color: var(--paper); }
+.prop-card-badge.reserviert { background: var(--rust); color: var(--paper); }
+.prop-card-badge.verkauft { background: var(--ink); color: var(--paper-3); border: 1px solid var(--paper-3); }
+.prop-card-badge.special {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.prop-card-fav {
+  background: rgba(14, 14, 12, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(244, 238, 226, 0.2);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--paper);
+  font-size: 16px;
+  pointer-events: auto;
+  transition: all 0.3s ease;
+}
+.prop-card-fav:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: scale(1.1);
+  border-color: var(--gold);
+}
+.prop-card-fav.saved {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+.prop-card-fav.saved::before {
+  content: "♥";
+}
+.prop-card-fav:not(.saved)::before {
+  content: "♡";
+}
+.prop-card-fav span { display: none; }
+
+/* Days online indicator */
+.prop-card-days {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(14, 14, 12, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--paper);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  z-index: 2;
+}
+.prop-card-days .new {
+  color: var(--gold-soft);
+  font-weight: 700;
+}
+
+/* Card body */
+.prop-card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.prop-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.prop-card-meta .type {
+  background: rgba(200, 164, 104, 0.10);
+  color: var(--gold-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.prop-card-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 144;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+.prop-card-stats {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.prop-card-stat {
+  flex: 1;
+  text-align: center;
+}
+
+.prop-card-stat .num {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--paper);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 144;
+  display: block;
+  line-height: 1;
+}
+
+.prop-card-stat .label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.prop-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.prop-card-price {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.prop-card-price .currency {
+  font-size: 0.65em;
+  font-style: normal;
+  color: var(--paper-3);
+  margin-right: 2px;
+  font-weight: 400;
+}
+
+.prop-card-psqm {
+  font-size: 11px;
+  color: var(--paper-3);
+  letter-spacing: 0.05em;
+}
+
+/* Yield indicator */
+.prop-card-yield {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: rgba(200, 164, 104, 0.08);
+  border-left: 2px solid var(--gold);
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--paper-3);
+  letter-spacing: 0.02em;
+}
+.prop-card-yield strong {
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 14px;
+  font-weight: 500;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+/* CTA on hover */
+.prop-card-action {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(180deg, transparent 60%, rgba(14, 14, 12, 0.95));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.prop-card:hover .prop-card-action { opacity: 1; }
+
+.prop-card-action span {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 24px;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transform: translateY(20px);
+  transition: transform 0.6s var(--easing-out);
+}
+.prop-card:hover .prop-card-action span { transform: translateY(0); }
+
+.prop-card-action span::after {
+  content: "→";
+  font-style: normal;
+  display: inline-block;
+  transition: transform 0.4s var(--easing-out);
+}
+.prop-card:hover .prop-card-action span::after { transform: translateX(8px); }
+
+/* Sold cards: dimmed */
+.prop-card[data-status="verkauft"] {
+  opacity: 0.7;
+}
+.prop-card[data-status="verkauft"] .prop-card-img img {
+  filter: grayscale(0.7) brightness(0.85);
+}
+
+/* List view */
+.prop-card.list-card {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.prop-card.list-card .prop-card-img {
+  aspect-ratio: 1;
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.prop-card.list-card .prop-card-body {
+  padding: 24px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px;
+}
+
+.prop-card.list-card .prop-card-stats {
+  border: none;
+  padding: 0;
+  margin: 12px 0 0;
+  justify-content: flex-start;
+  gap: 24px;
+}
+.prop-card.list-card .prop-card-stat { text-align: left; flex: none; }
+.prop-card.list-card .prop-card-foot {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.prop-card.list-card .prop-card-action { display: none; }
+
+/* ========================== EMPTY STATE ========================== */
+.empty-state {
+  text-align: center;
+  padding: 100px 40px;
+  display: none;
+}
+.empty-state.show { display: block; }
+
+.empty-icon {
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 24px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--paper);
+  margin-bottom: 12px;
+  font-variation-settings: "opsz" 144;
+}
+.empty-state h3 em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.empty-state p {
+  color: var(--paper-3);
+  margin-bottom: 32px;
+  font-size: 16px;
+}
+
+.empty-state button {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: none;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+}
+.empty-state button:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px);
+}
+
+/* ========================== CTA BANNER ========================== */
+.cta-banner {
+  background:
+    linear-gradient(135deg, rgba(200,164,104,0.12), rgba(139,90,60,0.08)),
+    var(--ink-2);
+  padding: 80px 40px;
+  border-top: 1px solid var(--gold-soft);
+  border-bottom: 1px solid var(--gold-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner::before {
+  content: "WERT?";
+  position: absolute;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 30vw;
+  color: rgba(200, 164, 104, 0.04);
+  font-weight: 200;
+  letter-spacing: -0.05em;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 0.8;
+}
+
+.cta-banner-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.cta-banner h2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  color: var(--paper);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  font-variation-settings: "opsz" 144;
+}
+
+.cta-banner h2 em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.cta-banner p {
+  font-size: 16px;
+  color: var(--paper-3);
+  margin-bottom: 32px;
+  max-width: 540px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-banner-btn {
+  background: var(--gold);
+  color: var(--ink);
+  padding: 16px 32px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.4s var(--easing-out);
+}
+
+.cta-banner-btn:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(200, 164, 104, 0.3);
+}
+
+/* ========================== FOOTER (mini) ========================== */
+.footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 60px 40px 32px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  font-variation-settings: "opsz" 144;
+}
+.footer-brand em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+
+.footer-tag {
+  font-size: 13px;
+  color: var(--paper-3);
+  line-height: 1.6;
+  max-width: 380px;
+}
+
+.footer-contact {
+  font-size: 13px;
+  color: var(--paper-3);
+  text-align: right;
+  line-height: 1.8;
+}
+
+.footer-contact a {
+  color: var(--paper);
+  border-bottom: 1px solid var(--gold-soft);
+  padding-bottom: 1px;
+}
+
+.footer-contact a:hover { color: var(--gold-soft); }
+
+.footer-bottom {
+  max-width: 1500px;
+  margin: 40px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-3);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-bottom a { transition: color 0.3s ease; }
+.footer-bottom a:hover { color: var(--gold-soft); }
+
+/* ========================== SAVED COUNTER (right side) ========================== */
+.saved-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 32px rgba(200, 164, 104, 0.4);
+  display: none;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.saved-fab:hover {
+  background: var(--gold-soft);
+  transform: translateY(-2px);
+}
+.saved-fab.show { display: flex; }
+.saved-fab .heart { font-size: 14px; }
+
+/* Mobile bottom bar from main page */
+.mobile-bottom-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: var(--ink-2);
+  border-top: 1px solid var(--gold-soft);
+  padding: 12px 16px env(safe-area-inset-bottom) 16px;
+  gap: 12px;
+}
+
+.mobile-bottom-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: background 0.3s ease;
+  text-align: center;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.mobile-bottom-btn .icon {
+  font-size: 18px;
+  margin-bottom: 4px;
+  display: block;
+}
+.mobile-bottom-btn small {
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--paper-3);
+  margin-top: 2px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mobile-bottom-btn.primary {
+  background: var(--gold);
+  color: var(--ink);
+  flex: 1.4;
+}
+.mobile-bottom-btn.primary small { color: rgba(14, 14, 12, 0.7); }
+.mobile-bottom-btn.secondary {
+  background: rgba(244, 238, 226, 0.06);
+  color: var(--paper);
+  border: 1px solid var(--line);
+}
+
+/* Mobile drawer */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 420px;
+  height: 100vh;
+  background: var(--ink);
+  z-index: 99;
+  padding: 100px 32px 40px;
+  transform: translateX(100%);
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+}
+.mobile-drawer.open { transform: translateX(0); }
+.mobile-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 14, 12, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 98;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.mobile-drawer-overlay.open { opacity: 1; pointer-events: auto; }
+.mobile-drawer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mobile-drawer ul a {
+  display: block;
+  padding: 18px 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--paper);
+  border-bottom: 1px solid var(--line);
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 144;
+  transition: all 0.3s ease;
+}
+.mobile-drawer ul a:hover {
+  color: var(--gold-soft);
+  padding-left: 8px;
+}
+.mobile-drawer ul a small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--paper-3);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* Page transition - cards staggered fade in */
+.prop-card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: cardIn 0.6s var(--easing-out) forwards;
+}
+.prop-card:nth-child(1) { animation-delay: 0.0s; }
+.prop-card:nth-child(2) { animation-delay: 0.06s; }
+.prop-card:nth-child(3) { animation-delay: 0.12s; }
+.prop-card:nth-child(4) { animation-delay: 0.18s; }
+.prop-card:nth-child(5) { animation-delay: 0.24s; }
+.prop-card:nth-child(6) { animation-delay: 0.30s; }
+.prop-card:nth-child(7) { animation-delay: 0.36s; }
+.prop-card:nth-child(8) { animation-delay: 0.42s; }
+.prop-card:nth-child(9) { animation-delay: 0.48s; }
+.prop-card:nth-child(10) { animation-delay: 0.54s; }
+.prop-card:nth-child(11) { animation-delay: 0.60s; }
+.prop-card:nth-child(12) { animation-delay: 0.66s; }
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-soft), var(--gold));
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.1s ease;
+  box-shadow: 0 0 12px rgba(200, 164, 104, 0.6);
+}
+
+/* ========================== RESPONSIVE ========================== */
+@media (max-width: 1100px) {
+  .nav { padding: 14px 24px; }
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+  .mobile-bottom-bar { display: flex; }
+  body { padding-bottom: 84px; }
+
+  .page-header { padding: 100px 24px 40px; }
+  .page-title-row { grid-template-columns: 1fr; gap: 32px; }
+  .page-meta { text-align: left; }
+
+  .filter-bar { padding: 16px 24px; }
+  .filter-bar-inner { grid-template-columns: 1fr; gap: 16px; }
+  .filter-controls { gap: 8px; }
+  .filter-search { max-width: none; }
+  .filter-controls-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .active-filters { padding: 0 24px; }
+
+  .results-bar { padding: 24px 24px 16px; flex-direction: column; align-items: flex-start; gap: 8px; }
+
+  .props-section { padding: 24px 24px 60px; }
+  .props-list { grid-template-columns: 1fr; gap: 24px; }
+
+  .prop-card.list-card { flex-direction: column; }
+  .prop-card.list-card .prop-card-img { width: 100%; aspect-ratio: 4/3; }
+  .prop-card.list-card .prop-card-body { grid-template-columns: 1fr; padding: 20px; }
+  .prop-card.list-card .prop-card-foot { flex-direction: row; align-items: baseline; }
+
+  .footer { padding: 40px 24px 24px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+  .footer-contact { text-align: left; }
+
+  .saved-fab { display: none !important; }
+
+  .price-range-modal {
+    width: calc(100vw - 48px);
+    left: 24px;
+    right: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-header { padding: 90px 20px 32px; }
+  .filter-controls { width: 100%; }
+  .filter-btn { padding: 8px 12px; font-size: 11px; }
+  .props-section { padding: 16px 20px 60px; }
+}
+
+
+/* ============================================================
+   🍪 COOKIE BANNER & ♿ ACCESSIBILITY AID
+   ============================================================ */
+
+.cookie-banner {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  right: 32px;
+  max-width: 600px;
+  margin: 0 auto;
+  background: rgba(14, 14, 12, 0.85);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--line);
+  padding: 32px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-radius: 4px;
+  transform: translateY(120%);
+  transition: transform 0.8s var(--easing-out);
+  box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+}
+
+.cookie-banner.visible { transform: translateY(0); }
+
+.cookie-content h4 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--paper);
+  margin-bottom: 12px;
+}
+
+.cookie-content p {
+  font-size: 14px;
+  color: var(--paper-3);
+  line-height: 1.5;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-cookie {
+  padding: 12px 24px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cookie.primary {
+  background: var(--gold);
+  color: var(--ink);
+  border: 1px solid var(--gold);
+}
+
+.btn-cookie.ghost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.btn-cookie:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200, 164, 104, 0.3);
+}
+
+/* Accessibility Aid Panel */
+.a11y-panel {
+  position: fixed;
+  bottom: 100px;
+  left: 32px;
+  width: 320px;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  padding: 32px;
+  z-index: 999;
+  border-radius: 4px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--easing-out), opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.a11y-panel.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.a11y-panel h4 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--gold-soft);
+  margin-bottom: 24px;
+}
+
+.a11y-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.a11y-row:last-child { border-bottom: none; }
+
+.a11y-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--paper-3);
+}
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--ink-3);
+  transition: .4s;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--paper-3);
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider { background-color: var(--gold); }
+input:checked + .slider:before { transform: translateX(20px); background-color: var(--ink); }
+
+/* Floating Support Button */
+.a11y-toggle {
+  position: fixed;
+  bottom: 32px;
+  left: 32px;
+  width: 54px;
+  height: 54px;
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  color: var(--gold-soft);
+  border-radius: 50%;
+  z-index: 1000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s var(--easing-out);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+.a11y-toggle:hover {
+  background: var(--gold);
+  color: var(--ink);
+  transform: scale(1.05);
+}
+
+.a11y-toggle svg { width: 24px; height: 24px; }
+
+/* Accessibility Global States */
+body.high-contrast {
+  --ink: #000;
+  --paper: #fff;
+  --gold: #ffcc00;
+  --gold-soft: #ffcc00;
+  --paper-3: #eee;
+  --warm: #fff;
+}
+
+body.large-text { font-size: 1.2em; }
+
+body.stop-animations * {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.highlight-links a {
+  background: yellow !important;
+  color: black !important;
+  outline: 2px solid black !important;
+  text-decoration: underline !important;
+}
+
+@media (max-width: 600px) {
+  .cookie-banner { bottom: 0; left: 0; right: 0; border-radius: 0; }
+  .a11y-panel { width: calc(100% - 40px); left: 20px; bottom: 80px; }
+  .a11y-toggle { bottom: 20px; left: 20px; }
+}
+
+</style>
+</head>
+<body class="loading">
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-mark">
+    <span>O</span><span>B</span><span>J</span><span><em>E</em></span><span>K</span><span>T</span><span>E</span>
+  </div>
+  <div class="loader-pct">Maklerhaus · Leipzig</div>
+</div>
+
+<!-- Custom cursor -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-label" id="cursorLabel"></div>
+
+<!-- Scroll progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Navigation -->
+<nav class="nav">
+  <a href="index.html" class="nav-logo">
+    Rosenberg <span class="mark">Immobilien</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#philosophie">Philosophie</a></li>
+    <li><a href="objekt.html" class="active">Objekte</a></li>
+    <li><a href="index.html#verfahren">Verfahren</a></li>
+    <li><a href="index.html#leipzig">Leipzig</a></li>
+    <li><a href="index.html#markt">Markt 2026</a></li>
+    <li><a href="index.html#rechner">Rechner</a></li>
+    <li><a href="index.html#kontakt" class="nav-cta">Wertermittlung &nbsp;→</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Menü">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="mobile-drawer-overlay" id="drawerOverlay"></div>
+<aside class="mobile-drawer" id="mobileDrawer">
+  <ul>
+    <li><a href="index.html" data-close-drawer>Start<small>Hauptseite</small></a></li>
+    <li><a href="objekt.html" data-close-drawer style="color: var(--gold-soft);">Alle Objekte<small>174 aktuelle Immobilien</small></a></li>
+    <li><a href="index.html#verfahren" data-close-drawer>Bieterverfahren<small>+8,4 % Mehrerlös</small></a></li>
+    <li><a href="index.html#rechner" data-close-drawer>Wert berechnen<small>Live · 60 Sek.</small></a></li>
+    <li><a href="index.html#kontakt" data-close-drawer>Kontakt<small>Beratung anfragen</small></a></li>
+  </ul>
+</aside>
+
+<!-- Mobile bottom bar -->
+<div class="mobile-bottom-bar">
+  <a href="tel:034148989750" class="mobile-bottom-btn secondary">
+    <span class="icon">☎</span>
+    Anrufen
+    <small>Direkt</small>
+  </a>
+  <a href="index.html#rechner" class="mobile-bottom-btn primary">
+    <span class="icon">€</span>
+    Wert ermitteln
+    <small>Kostenlos · 60 Sek.</small>
+  </a>
+  <a href="index.html" class="mobile-bottom-btn secondary">
+    <span class="icon">⌂</span>
+    Start
+    <small>Hauptseite</small>
+  </a>
+</div>
+
+<!-- ===========================================================
+     PAGE HEADER
+     =========================================================== -->
+<header class="page-header">
+  <div class="page-header-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">← Start</a>
+      <span class="breadcrumb-arrow">·</span>
+      <span style="color: var(--gold-soft);">Alle Objekte</span>
+    </nav>
+
+    <div class="page-title-row">
+      <h1 class="page-title">
+        <em>Sämtliche</em><br>Immobilien.
+      </h1>
+      <div class="page-meta">
+        <span class="num"><span id="pageMetaCount">174</span></span>
+        Aktuelle Objekte<br>
+        Stand: April 2026<br>
+        Live aus dem Bestand
+      </div>
+    </div>
+
+    <!-- Quick district filter -->
+    <div class="district-row" id="districtRow">
+      <button class="district-chip active" data-district="">Alle Lagen</button>
+      <button class="district-chip" data-district="schleussig">Schleußig</button>
+      <button class="district-chip" data-district="gohlis">Gohlis-Süd</button>
+      <button class="district-chip" data-district="zentrum-sued">Zentrum-Süd</button>
+      <button class="district-chip" data-district="zentrum-suedost">Zentrum-Südost</button>
+      <button class="district-chip" data-district="lindenau">Lindenau</button>
+      <button class="district-chip" data-district="connewitz">Connewitz</button>
+      <button class="district-chip" data-district="taucha">Taucha</button>
+      <button class="district-chip" data-district="muegeln">Mügeln</button>
+      <button class="district-chip" data-district="kuehren">Kühren</button>
+      <button class="district-chip" data-district="lauchhammer">Lauchhammer</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===========================================================
+     STICKY FILTER BAR
+     =========================================================== -->
+<section class="filter-bar">
+  <div class="filter-bar-inner">
+    <div class="filter-controls">
+      <div class="filter-search">
+        <input type="text" id="searchInput" placeholder="Suche nach Lage, Typ, Zimmern…">
+      </div>
+      <button class="filter-btn" id="statusFilter" data-status="">
+        Status: <span id="statusLabel">Alle</span>
+      </button>
+      <button class="filter-btn" id="typeFilter" data-type="">
+        Typ: <span id="typeLabel">Alle</span>
+      </button>
+      <button class="filter-btn" id="priceFilterBtn" style="position: relative;">
+        Preis: <span id="priceLabel">10k – 1 M €</span>
+        <div class="price-range-modal" id="priceModal" onclick="event.stopPropagation();">
+          <div class="price-range-label">
+            <span>Min: <strong id="priceMinLabel">€ 10.000</strong></span>
+            <span>Max: <strong id="priceMaxLabel">€ 1.000.000</strong></span>
+          </div>
+          <div class="dual-range">
+            <div class="dual-range-track">
+              <div class="dual-range-fill" id="priceRangeFill"></div>
+            </div>
+            <input type="range" id="priceMin" min="10000" max="1000000" step="10000" value="10000">
+            <input type="range" id="priceMax" min="10000" max="1000000" step="10000" value="1000000">
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <div class="filter-controls-right">
+      <select class="filter-sort" id="sortSelect">
+        <option value="newest">Neueste zuerst</option>
+        <option value="price-asc">Preis ↑</option>
+        <option value="price-desc">Preis ↓</option>
+        <option value="area-asc">Fläche ↑</option>
+        <option value="area-desc">Fläche ↓</option>
+        <option value="psqm-asc">€/m² ↑</option>
+      </select>
+      <div class="view-toggle">
+        <button class="active" data-view="grid" title="Grid-Ansicht">▦</button>
+        <button data-view="list" title="Listen-Ansicht">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active filter pills -->
+  <div class="active-filters" id="activeFilters"></div>
+</section>
+
+<!-- ===========================================================
+     RESULTS BAR
+     =========================================================== -->
+<div class="results-bar">
+  <div class="results-count">
+    <em id="resultsNum">12</em> Objekte gefunden
+  </div>
+  <div class="results-info">
+    Daten Q1 2026 · Live aus dem Maklerbestand
+  </div>
+</div>
+
+<!-- ===========================================================
+     PROPERTIES LIST
+     =========================================================== -->
+<section class="props-section">
+  <div class="props-list" id="propsList">
+    <!-- Populated by JS -->
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">∅</div>
+    <h3>Keine <em>Treffer</em></h3>
+    <p>Mit diesen Filtern haben wir derzeit keine passenden Objekte. Setzen Sie die Filter zurück oder lassen Sie uns nach passenden Objekten suchen.</p>
+    <button onclick="clearAllFilters()">Filter zurücksetzen</button>
+  </div>
+</section>
+
+<!-- ===========================================================
+     CTA BANNER
+     =========================================================== -->
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <h2>Nicht <em>das Richtige</em> dabei?</h2>
+    <p>
+      Über die öffentlich gelisteten Objekte hinaus betreuen wir laufend diskrete Off-Market-Verkäufe. Ein Anruf — und wir prüfen, was zu Ihren Wünschen passt.
+    </p>
+    <a href="index.html#kontakt" class="cta-banner-btn">
+      Diskreter Suchauftrag
+      <svg width="14" height="12" viewBox="0 0 14 12" fill="none">
+        <path d="M1 6H13M13 6L8 1M13 6L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ===========================================================
+     FOOTER
+     =========================================================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Rosenberg <em>Immobilien</em></div>
+      <p class="footer-tag">
+        Das Leipziger Maklerhaus mit WOW-Faktor. Spezialisiert auf Wohnimmobilien — vom Altbau-Juwel bis zum Mehrfamilienhaus.
+      </p>
+    </div>
+    <div class="footer-contact">
+      Bosestraße 5 · 04109 Leipzig<br>
+      <a href="tel:034148989750">0341 489 897 50</a><br>
+      <a href="mailto:info@rosenberg-immobilien-leipzig.de">info@rosenberg-immobilien-leipzig.de</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Rosenberg Immobilien GmbH · Leipzig</div>
+    <div>
+      <a href="#">Impressum</a> &nbsp;·&nbsp;
+      <a href="#">Datenschutz</a> &nbsp;·&nbsp;
+      <a href="#">AGB</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Saved properties FAB -->
+<button class="saved-fab" id="savedFab">
+  <span class="heart">♥</span>
+  <span><span id="savedCount">0</span> gemerkt</span>
+</button>
+
+<script>
+/* ============================================================
+   PROPERTIES DATA — 12 echte Objekte von rosenberg-immobilien
+   ============================================================ */
+
+const PROPERTIES = [
+  {
+    id: 1,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/1e72e60e-6611-4e50-9dbe-255d2870d379-768x480.jpg",
+    title: "Denkmalgeschützte 2-Zimmer-Wohnung mit Balkon",
+    district: "zentrum-sued",
+    districtName: "Leipzig · Zentrum-Süd",
+    area: 50.77, rooms: 2, floor: 1, baths: 1,
+    price: 159900,
+    status: "reserviert",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 1900,
+    daysOnline: 8,
+    note: "Ab Mai 2026 bezugsfrei",
+    badges: ["denkmal", "balkon"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/reserviert-ab-mai-2026-bezugsfrei-denkmalgeschuetzte-2-zimmer-wohnung-mit-balkon-in-leipzig-zentrum-sued/"
+  },
+  {
+    id: 2,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/8c2284ff-1987-4819-a1df-dcb3a4faa1d5-768x480.jpg",
+    title: "Bezugsfreie 1-Raumwohnung mit modernem Wohnkomfort",
+    district: "zentrum-suedost",
+    districtName: "Leipzig · Zentrum-Südost",
+    area: 31.60, rooms: 1, floor: 1, baths: 1,
+    price: 99900,
+    status: "verfuegbar",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 1910,
+    daysOnline: 3,
+    note: "Sofort bezugsfrei · kompakter Grundriss",
+    badges: ["bezugsfrei"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/bezugsfreie-1-raumwohnung-mit-modernem-wohnkomfort-kompaktem-grundriss-in-leipzig-zentrum-suedost/"
+  },
+  {
+    id: 3,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/d952ad7e-8b3c-4ac5-8fb5-f8e77396b7ff-768x480.jpg",
+    title: "3-Raumwohnung mit zwei Balkonen & elegantem Rundgrundriss",
+    district: "taucha",
+    districtName: "Taucha",
+    area: 82.5, rooms: 3, floor: 2, baths: 1,
+    price: 189900,
+    status: "verfuegbar",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 1990,
+    daysOnline: 5,
+    note: "2 Balkone · außergewöhnlicher Grundriss",
+    badges: ["balkon", "leerstehend"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/leerstehendaussergewoehnliche-3-raumwohnung-mit-2-balkonen-und-elegantem-rundgrundriss-in-taucha/"
+  },
+  {
+    id: 4,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/942c78ae-e9f7-405b-8d89-903a468428ec-768x480.jpg",
+    title: "3-Raumwohnung mit Balkon und Stellplatz in attraktiver Lage",
+    district: "lindenau",
+    districtName: "Leipzig · Altwest / Lindenau",
+    area: 70.93, rooms: 3, floor: 2, baths: 1,
+    price: 169900,
+    status: "verfuegbar",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 1905,
+    daysOnline: 12,
+    note: "Mit Stellplatz",
+    badges: ["balkon", "stellplatz"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/attraktive-3-raumwohnung-mit-balkon-und-stellplatz-in-attraktiver-lage-in-leipzig-altwest-lindenau/"
+  },
+  {
+    id: 5,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/6e986f9b-1b82-45c1-a4aa-1bf8ea716f98-768x480.jpg",
+    title: "Mehrfamilienhaus mit Entwicklungspotenzial — teils vermietet",
+    district: "muegeln",
+    districtName: "Mügeln",
+    area: 247, rooms: 11, floor: null, baths: 5, plot: 740,
+    price: 99900,
+    status: "verfuegbar",
+    type: "kapitalanlage",
+    typeLabel: "Mehrfamilienhaus",
+    year: 1920,
+    yield: 8.1,
+    daysOnline: 18,
+    note: "5 Wohneinheiten · 740 m² Grundstück",
+    badges: ["rendite", "kapitalanlage"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/81-bruttorendite-mehrfamilienhaus-mit-entwicklungspotenzial-teils-vermietet-in-muegeln/"
+  },
+  {
+    id: 6,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/be4dc7a9-b67a-489c-b606-10aa331ab4eb-768x480.jpg",
+    title: "Charmante 3-Zimmer-Altbauwohnung mit Balkon in gefragter Lage",
+    district: "gohlis",
+    districtName: "Leipzig · Gohlis-Süd",
+    area: 83.20, rooms: 3, floor: 2, baths: 1,
+    price: 266000,
+    status: "reserviert",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 1895,
+    daysOnline: 6,
+    note: "Premium-Lage Gohlis-Süd",
+    badges: ["altbau", "balkon"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/reserviert-charmante-3-zimmer-altbauwohnung-mit-balkon-in-gefragter-lage-in-gohlis/"
+  },
+  {
+    id: 7,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/cdde74e6-e818-42b0-803f-fa06e9d9f520-768x480.jpg",
+    title: "Charmante 2-Raumwohnung mit Balkon im Leipziger Südwesten",
+    district: "schleussig",
+    districtName: "Leipzig · Schleußig",
+    area: 50.65, rooms: 2, floor: 1, baths: 1,
+    price: 119900,
+    status: "reserviert",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 1900,
+    daysOnline: 14,
+    note: "Premium-Lage Schleußig",
+    badges: ["balkon", "premium"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/reserviert-charmante-2-raumwohnung-mit-balkon-im-leipziger-suedwesten/"
+  },
+  {
+    id: 8,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/e9b7cd9b-30e0-42b0-b913-0dd37bd25ee0-768x480.jpg",
+    title: "Moderne 4-Raumwohnung mit Balkon im Leipziger Südwesten",
+    district: "schleussig",
+    districtName: "Leipzig · Schleußig",
+    area: 90.94, rooms: 4, floor: 3, baths: 1,
+    price: 276000,
+    status: "reserviert",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 2010,
+    daysOnline: 7,
+    note: "Modern · Premium-Lage",
+    badges: ["modern", "balkon", "premium"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/reserviert-moderne-4-raumwohnung-mit-balkon-im-leipziger-suedwesten/"
+  },
+  {
+    id: 9,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/254883e3-7f21-4fcb-8673-6da6cd83dc2d-768x480.jpg",
+    title: "Familienfreundliches Einfamilienhaus mit modernster Ausstattung",
+    district: "kuehren",
+    districtName: "Kühren-Burkartshain",
+    area: 116, rooms: 4, floor: 2, baths: 2, plot: 907,
+    price: 279900,
+    status: "verfuegbar",
+    type: "haus",
+    typeLabel: "Einfamilienhaus",
+    year: 2015,
+    daysOnline: 22,
+    note: "907 m² Grundstück · Neubau-Standard",
+    badges: ["familie", "modern", "garten"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/familienfreundliches-einfamilienhaus-mit-modernster-ausstattung-in-attraktiver-wohnlage-von-wurzen/"
+  },
+  {
+    id: 10,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/8ece9b4a-b088-4127-9cce-60377f48e34d-768x480.jpg",
+    title: "Eigenheim heute, Eigentum morgen",
+    district: "connewitz",
+    districtName: "Leipzig · Connewitz",
+    area: 69, rooms: 3, floor: 2, baths: 1,
+    price: 199900,
+    status: "verkauft",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 1908,
+    daysOnline: 0,
+    note: "Bereits verkauft · Erfolgsgeschichte",
+    badges: ["altbau"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/verkauft-eigenheim-heute-eigentum-morgen/"
+  },
+  {
+    id: 11,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/7ba51a6c-5a24-4433-a3b7-8cfd9919c2e0-768x480.jpg",
+    title: "Aus Eigenheim wird Eigentum!",
+    district: "lindenau",
+    districtName: "Leipzig · Lindenau",
+    area: 62.24, rooms: 3, floor: 1, baths: 1,
+    price: 199900,
+    status: "verkauft",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 1900,
+    daysOnline: 0,
+    note: "Verkauft im Bieterverfahren",
+    badges: ["altbau", "verkauft"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/reserviert-aus-eigenheim-wird-eigentum/"
+  },
+  {
+    id: 12,
+    image: "https://immobilien-rosenberg-leipzig.de/storage/2026/04/cf08e152-86bd-4f17-8e75-24513b54fa98-768x480.jpg",
+    title: "1-Raumwohnung mit Balkon — Potenzial in ruhiger Lage",
+    district: "lauchhammer",
+    districtName: "Lauchhammer",
+    area: 33.60, rooms: 1, floor: 1, baths: 1,
+    price: 14000,
+    status: "reserviert",
+    type: "wohnung",
+    typeLabel: "Etagenwohnung",
+    year: 1970,
+    daysOnline: 28,
+    note: "Einstiegspreis · Ruhige Lage",
+    badges: ["balkon", "einstieg"],
+    url: "https://immobilien-rosenberg-leipzig.de/immobilie/1-raumwohnung-mit-balkon-potenzial-in-ruhiger-lage-lauchhammer/"
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const state = {
+  search: "",
+  district: "",
+  status: "", // verfuegbar / reserviert / verkauft
+  type: "",   // wohnung / haus / kapitalanlage
+  priceMin: 10000,
+  priceMax: 1000000,
+  sort: "newest",
+  view: "grid",
+  saved: new Set(JSON.parse(localStorage.getItem("rosenbergSaved") || "[]"))
+};
+
+/* ============================================================
+   FORMATTERS
+   ============================================================ */
+const fmtPrice = (n) => Math.round(n).toLocaleString('de-DE');
+const fmtPriceShort = (n) => {
+  if (n >= 1000000) return (n / 1000000).toFixed(1).replace('.', ',') + ' M';
+  if (n >= 1000) return Math.round(n / 1000) + 'k';
+  return n;
+};
+const fmtArea = (n) => n.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render() {
+  const list = document.getElementById('propsList');
+  const filtered = filterAndSort();
+
+  // Update count with animation
+  animateNumber(document.getElementById('resultsNum'), filtered.length);
+  document.getElementById('pageMetaCount').textContent = filtered.length === PROPERTIES.length ? '174' : filtered.length;
+
+  // Empty state
+  document.getElementById('emptyState').classList.toggle('show', filtered.length === 0);
+  list.style.display = filtered.length === 0 ? 'none' : '';
+
+  // Render cards
+  list.className = 'props-list' + (state.view === 'list' ? ' list-view' : '');
+
+  // Force animation reset by removing and re-adding cards
+  list.innerHTML = '';
+  filtered.forEach((p, idx) => {
+    const card = createCard(p, idx);
+    list.appendChild(card);
+  });
+
+  // Update active filter pills
+  renderActivePills();
+
+  // Update saved counter
+  updateSavedCounter();
+
+  // Re-attach card cursor handlers
+  attachCardCursorHandlers();
+}
+
+function createCard(p, idx) {
+  const card = document.createElement('a');
+  card.href = p.url;
+  card.target = "_blank";
+  card.rel = "noopener";
+  card.className = 'prop-card' + (state.view === 'list' ? ' list-card' : '');
+  card.dataset.status = p.status;
+  card.style.animationDelay = (Math.min(idx, 11) * 0.06) + 's';
+
+  const isSaved = state.saved.has(p.id);
+  const psqm = Math.round(p.price / p.area);
+  const statusLabel = p.status === 'verfuegbar' ? 'Verfügbar' : p.status === 'reserviert' ? 'Reserviert' : 'Verkauft';
+
+  // Special badge (yield, special offers)
+  let specialBadge = '';
+  if (p.yield) {
+    specialBadge = `<div class="prop-card-badge special">★ ${p.yield.toString().replace('.', ',')} %</div>`;
+  } else if (p.daysOnline <= 7 && p.status === 'verfuegbar') {
+    specialBadge = `<div class="prop-card-badge special">★ NEU</div>`;
+  }
+
+  // Days online label
+  let daysLabel = '';
+  if (p.status === 'verfuegbar') {
+    if (p.daysOnline <= 3) daysLabel = `<span class="new">★ Heute online</span>`;
+    else if (p.daysOnline <= 7) daysLabel = `<span class="new">vor ${p.daysOnline} Tagen</span>`;
+    else daysLabel = `vor ${p.daysOnline} Tagen online`;
+  }
+
+  card.innerHTML = `
+    <div class="prop-card-img">
+      <img src="${p.image}" alt="${p.title}" loading="lazy">
+      <div class="prop-card-badges">
+        <div style="display: flex; gap: 6px;">
+          <div class="prop-card-badge ${p.status}">${statusLabel}</div>
+          ${specialBadge}
+        </div>
+        <button class="prop-card-fav ${isSaved ? 'saved' : ''}" data-id="${p.id}" aria-label="Merken" onclick="event.preventDefault(); event.stopPropagation(); toggleSaved(${p.id});">
+          <span></span>
+        </button>
+      </div>
+      ${daysLabel ? `<div class="prop-card-days">${daysLabel}</div>` : ''}
+      <div class="prop-card-action"><span>Objekt ansehen</span></div>
+    </div>
+    <div class="prop-card-body">
+      <div class="prop-card-meta">
+        ${p.districtName}
+        <span class="type">${p.typeLabel}</span>
+      </div>
+      <h3 class="prop-card-name">${p.title}</h3>
+      <div class="prop-card-stats">
+        <div class="prop-card-stat">
+          <span class="num">${p.rooms}</span>
+          <div class="label">Zimmer</div>
+        </div>
+        <div class="prop-card-stat">
+          <span class="num">${fmtArea(p.area)}</span>
+          <div class="label">m² Wohnfl.</div>
+        </div>
+        ${p.plot ? `<div class="prop-card-stat"><span class="num">${fmtArea(p.plot)}</span><div class="label">m² Grund</div></div>` : `<div class="prop-card-stat"><span class="num">${p.year}</span><div class="label">Baujahr</div></div>`}
+      </div>
+      <div class="prop-card-foot">
+        <div class="prop-card-price"><span class="currency">€</span>${fmtPrice(p.price)}</div>
+        <div class="prop-card-psqm">${fmtPrice(psqm)} €/m²</div>
+      </div>
+      ${p.yield ? `<div class="prop-card-yield">★ Bruttorendite <strong>${p.yield.toString().replace('.', ',')} %</strong> · ${p.note}</div>` : ''}
+    </div>
+  `;
+
+  return card;
+}
+
+/* ============================================================
+   FILTER + SORT
+   ============================================================ */
+function filterAndSort() {
+  let filtered = PROPERTIES.filter(p => {
+    if (state.search && !matchesSearch(p, state.search)) return false;
+    if (state.district && p.district !== state.district) return false;
+    if (state.status && p.status !== state.status) return false;
+    if (state.type && p.type !== state.type) return false;
+    if (p.price < state.priceMin || p.price > state.priceMax) return false;
+    return true;
+  });
+
+  // Sort
+  const sortFns = {
+    'newest': (a, b) => a.daysOnline - b.daysOnline,
+    'price-asc': (a, b) => a.price - b.price,
+    'price-desc': (a, b) => b.price - a.price,
+    'area-asc': (a, b) => a.area - b.area,
+    'area-desc': (a, b) => b.area - a.area,
+    'psqm-asc': (a, b) => (a.price / a.area) - (b.price / b.area),
+  };
+  filtered.sort(sortFns[state.sort] || sortFns['newest']);
+
+  return filtered;
+}
+
+function matchesSearch(p, q) {
+  q = q.toLowerCase();
+  return p.title.toLowerCase().includes(q)
+    || p.districtName.toLowerCase().includes(q)
+    || p.typeLabel.toLowerCase().includes(q)
+    || (p.badges || []).some(b => b.toLowerCase().includes(q));
+}
+
+/* ============================================================
+   ACTIVE FILTER PILLS
+   ============================================================ */
+function renderActivePills() {
+  const wrap = document.getElementById('activeFilters');
+  const pills = [];
+
+  if (state.search) pills.push({ key: 'search', label: `Suche: "${state.search}"` });
+  if (state.district) {
+    const districtChip = document.querySelector(`.district-chip[data-district="${state.district}"]`);
+    pills.push({ key: 'district', label: districtChip?.textContent || state.district });
+  }
+  if (state.status) {
+    const labels = { verfuegbar: 'Verfügbar', reserviert: 'Reserviert', verkauft: 'Verkauft' };
+    pills.push({ key: 'status', label: labels[state.status] });
+  }
+  if (state.type) {
+    const labels = { wohnung: 'Wohnung', haus: 'Haus', kapitalanlage: 'Kapitalanlage' };
+    pills.push({ key: 'type', label: labels[state.type] });
+  }
+  if (state.priceMin > 10000 || state.priceMax < 1000000) {
+    pills.push({ key: 'price', label: `${fmtPriceShort(state.priceMin)}€ – ${fmtPriceShort(state.priceMax)}€` });
+  }
+
+  wrap.innerHTML = pills.length === 0 ? '' : pills.map(pill => `
+    <span class="filter-pill">${pill.label} <button onclick="clearFilter('${pill.key}')">×</button></span>
+  `).join('') + (pills.length > 1 ? `<button class="filter-clear-all" onclick="clearAllFilters()">Alle zurücksetzen</button>` : '');
+}
+
+function clearFilter(key) {
+  if (key === 'search') { state.search = ''; document.getElementById('searchInput').value = ''; }
+  else if (key === 'district') {
+    state.district = '';
+    document.querySelectorAll('.district-chip').forEach(c => c.classList.remove('active'));
+    document.querySelector('.district-chip[data-district=""]').classList.add('active');
+  }
+  else if (key === 'status') { state.status = ''; cycleStatusButton(); }
+  else if (key === 'type') { state.type = ''; cycleTypeButton(); }
+  else if (key === 'price') {
+    state.priceMin = 10000; state.priceMax = 1000000;
+    document.getElementById('priceMin').value = 10000;
+    document.getElementById('priceMax').value = 1000000;
+    updatePriceLabels();
+  }
+  render();
+}
+
+function clearAllFilters() {
+  state.search = '';
+  state.district = '';
+  state.status = '';
+  state.type = '';
+  state.priceMin = 10000;
+  state.priceMax = 1000000;
+  document.getElementById('searchInput').value = '';
+  document.querySelectorAll('.district-chip').forEach(c => c.classList.remove('active'));
+  document.querySelector('.district-chip[data-district=""]').classList.add('active');
+  document.getElementById('priceMin').value = 10000;
+  document.getElementById('priceMax').value = 1000000;
+  updatePriceLabels();
+  // Reset cycle buttons
+  document.getElementById('statusFilter').dataset.status = '';
+  document.getElementById('statusLabel').textContent = 'Alle';
+  document.getElementById('statusFilter').classList.remove('active');
+  document.getElementById('typeFilter').dataset.type = '';
+  document.getElementById('typeLabel').textContent = 'Alle';
+  document.getElementById('typeFilter').classList.remove('active');
+  render();
+}
+
+/* ============================================================
+   CYCLE BUTTONS (Status / Type)
+   ============================================================ */
+function cycleStatusButton() {
+  const btn = document.getElementById('statusFilter');
+  const states = ['', 'verfuegbar', 'reserviert', 'verkauft'];
+  const labels = { '': 'Alle', 'verfuegbar': 'Verfügbar', 'reserviert': 'Reserviert', 'verkauft': 'Verkauft' };
+  const current = btn.dataset.status;
+  const next = states[(states.indexOf(current) + 1) % states.length];
+  btn.dataset.status = next;
+  document.getElementById('statusLabel').textContent = labels[next];
+  btn.classList.toggle('active', next !== '');
+  state.status = next;
+}
+
+function cycleTypeButton() {
+  const btn = document.getElementById('typeFilter');
+  const types = ['', 'wohnung', 'haus', 'kapitalanlage'];
+  const labels = { '': 'Alle', 'wohnung': 'Wohnung', 'haus': 'Haus', 'kapitalanlage': 'Kapitalanlage' };
+  const current = btn.dataset.type;
+  const next = types[(types.indexOf(current) + 1) % types.length];
+  btn.dataset.type = next;
+  document.getElementById('typeLabel').textContent = labels[next];
+  btn.classList.toggle('active', next !== '');
+  state.type = next;
+}
+
+/* ============================================================
+   PRICE RANGE (DUAL SLIDER)
+   ============================================================ */
+function updatePriceLabels() {
+  const min = parseInt(document.getElementById('priceMin').value);
+  const max = parseInt(document.getElementById('priceMax').value);
+  document.getElementById('priceMinLabel').textContent = '€ ' + fmtPrice(min);
+  document.getElementById('priceMaxLabel').textContent = '€ ' + fmtPrice(max);
+  document.getElementById('priceLabel').textContent =
+    fmtPriceShort(min) + ' – ' + fmtPriceShort(max) + ' €';
+
+  // Update fill
+  const fillLeft = ((min - 10000) / (1000000 - 10000)) * 100;
+  const fillRight = ((max - 10000) / (1000000 - 10000)) * 100;
+  const fill = document.getElementById('priceRangeFill');
+  fill.style.left = fillLeft + '%';
+  fill.style.width = (fillRight - fillLeft) + '%';
+
+  // Mark filter active if changed
+  document.getElementById('priceFilterBtn').classList.toggle('active',
+    min !== 10000 || max !== 1000000);
+}
+
+function setupDualRange() {
+  const minInput = document.getElementById('priceMin');
+  const maxInput = document.getElementById('priceMax');
+
+  minInput.addEventListener('input', () => {
+    let min = parseInt(minInput.value);
+    let max = parseInt(maxInput.value);
+    if (min > max - 10000) {
+      min = max - 10000;
+      minInput.value = min;
+    }
+    state.priceMin = min;
+    updatePriceLabels();
+    debouncedRender();
+  });
+
+  maxInput.addEventListener('input', () => {
+    let min = parseInt(minInput.value);
+    let max = parseInt(maxInput.value);
+    if (max < min + 10000) {
+      max = min + 10000;
+      maxInput.value = max;
+    }
+    state.priceMax = max;
+    updatePriceLabels();
+    debouncedRender();
+  });
+
+  updatePriceLabels();
+}
+
+let debounceTimer;
+function debouncedRender() {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(render, 200);
+}
+
+/* ============================================================
+   SAVED PROPERTIES
+   ============================================================ */
+function toggleSaved(id) {
+  if (state.saved.has(id)) state.saved.delete(id);
+  else state.saved.add(id);
+
+  try {
+    localStorage.setItem('rosenbergSaved', JSON.stringify([...state.saved]));
+  } catch(e) {}
+
+  // Update DOM
+  document.querySelectorAll(`[data-id="${id}"]`).forEach(btn => {
+    btn.classList.toggle('saved', state.saved.has(id));
+  });
+
+  updateSavedCounter();
+}
+
+function updateSavedCounter() {
+  const fab = document.getElementById('savedFab');
+  const count = state.saved.size;
+  document.getElementById('savedCount').textContent = count;
+  fab.classList.toggle('show', count > 0);
+}
+
+/* ============================================================
+   ANIMATED COUNTER
+   ============================================================ */
+function animateNumber(el, target, duration = 600) {
+  const start = parseInt(el.textContent.replace(/[^0-9]/g, '')) || 0;
+  const startTime = performance.now();
+  function tick(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(start + (target - start) * eased);
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = target;
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================ */
+const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+if (isDesktop) {
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  const label = document.getElementById('cursorLabel');
+  let mx = innerWidth/2, my = innerHeight/2;
+  let rx = mx, ry = my;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    label.style.transform = `translate(${mx}px, ${my - 40}px) translate(-50%, -50%) ${label.classList.contains('show') ? 'scale(1)' : 'scale(0.6)'}`;
+  });
+
+  function tick() {
+    rx += (mx - rx) * 0.15;
+    ry += (my - ry) * 0.15;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  // Generic link hover
+  document.addEventListener('mouseover', e => {
+    const link = e.target.closest('a, button, .filter-btn, .filter-sort, .view-toggle button, .district-chip');
+    const card = e.target.closest('.prop-card');
+    if (card && !link?.classList.contains('prop-card-fav')) {
+      ring.classList.add('hover-card');
+      dot.classList.add('hover-card');
+      label.textContent = 'Ansehen';
+      label.classList.add('show');
+    } else if (link) {
+      ring.classList.add('hover-link');
+      dot.classList.add('hover-link');
+    }
+  });
+
+  document.addEventListener('mouseout', e => {
+    if (!e.relatedTarget?.closest('.prop-card')) {
+      ring.classList.remove('hover-card');
+      dot.classList.remove('hover-card');
+      label.classList.remove('show');
+    }
+    if (!e.relatedTarget?.closest('a, button, .filter-btn, .filter-sort, .view-toggle button, .district-chip')) {
+      ring.classList.remove('hover-link');
+      dot.classList.remove('hover-link');
+    }
+  });
+}
+
+function attachCardCursorHandlers() {
+  // Already handled by mouseover delegation
+}
+
+/* ============================================================
+   3D TILT ON CARDS
+   ============================================================ */
+if (isDesktop) {
+  document.addEventListener('mousemove', e => {
+    const card = e.target.closest('.prop-card');
+    if (!card || state.view === 'list') return;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(1500px) rotateY(${x * 4}deg) rotateX(${-y * 4}deg) translateY(-4px)`;
+  });
+
+  document.addEventListener('mouseout', e => {
+    const card = e.target.closest('.prop-card');
+    if (card && !e.relatedTarget?.closest('.prop-card')) {
+      card.style.transform = '';
+    }
+  });
+}
+
+/* ============================================================
+   MOBILE NAV
+   ============================================================ */
+const navBurger = document.getElementById('navBurger');
+const drawer = document.getElementById('mobileDrawer');
+const overlay = document.getElementById('drawerOverlay');
+
+function closeDrawer() {
+  navBurger.classList.remove('open');
+  drawer.classList.remove('open');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+navBurger.addEventListener('click', () => {
+  if (navBurger.classList.contains('open')) closeDrawer();
+  else {
+    navBurger.classList.add('open');
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+});
+
+overlay.addEventListener('click', closeDrawer);
+document.querySelectorAll('[data-close-drawer]').forEach(a => a.addEventListener('click', closeDrawer));
+
+/* ============================================================
+   EVENT LISTENERS
+   ============================================================ */
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.search = e.target.value;
+  debouncedRender();
+});
+
+document.querySelectorAll('.district-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.district-chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    state.district = chip.dataset.district;
+    render();
+  });
+});
+
+document.getElementById('statusFilter').addEventListener('click', () => {
+  cycleStatusButton();
+  render();
+});
+
+document.getElementById('typeFilter').addEventListener('click', () => {
+  cycleTypeButton();
+  render();
+});
+
+document.getElementById('sortSelect').addEventListener('change', e => {
+  state.sort = e.target.value;
+  render();
+});
+
+document.querySelectorAll('.view-toggle button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.view-toggle button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.view = btn.dataset.view;
+    render();
+  });
+});
+
+// Price modal toggle
+document.getElementById('priceFilterBtn').addEventListener('click', e => {
+  e.stopPropagation();
+  document.getElementById('priceModal').classList.toggle('open');
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('#priceFilterBtn')) {
+    document.getElementById('priceModal').classList.remove('open');
+  }
+});
+
+// Saved FAB
+document.getElementById('savedFab').addEventListener('click', () => {
+  // Show only saved
+  state.search = '';
+  document.getElementById('searchInput').value = '';
+  // Filter to saved items only - replace state temporarily
+  alert(`Sie haben ${state.saved.size} Objekt(e) gemerkt. In einer Live-Version würden Sie diese hier sehen.`);
+});
+
+/* ============================================================
+   SCROLL PROGRESS
+   ============================================================ */
+window.addEventListener('scroll', () => {
+  const top = window.scrollY;
+  const height = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById('scrollProgress').style.width = (top / height * 100) + '%';
+});
+
+/* ============================================================
+   PAGE LOAD
+   ============================================================ */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('done');
+      document.body.classList.remove('loading');
+      
+      // ---------- Hero Loaded: Show Cookie Banner ----------
+      const cookieBanner = document.getElementById('cookieBanner');
+      if (cookieBanner && !localStorage.getItem('cookiesAccepted')) {
+        setTimeout(() => {
+          cookieBanner.classList.add('visible');
+        }, 800);
+      }
+    }, 1500);
+  });
+
+setTimeout(() => {
+  if (!document.getElementById('loader').classList.contains('done')) {
+    document.getElementById('loader').classList.add('done');
+    document.body.classList.remove('loading');
+  }
+}, 2500);
+
+setupDualRange();
+render();
+
+</script>
+
+<!-- ============================================================
+     🍪 COOKIE BANNER HTML
+     ============================================================ -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-content">
+    <h4>Datenschutz & Cookies</h4>
+    <p>
+      Wir nutzen Cookies, um unsere Webseite für Sie optimal zu gestalten und fortlaufend zu verbessern. 
+      Indem Sie auf „Akzeptieren“ klicken, stimmen Sie der Verwendung von Cookies zu.
+    </p>
+  </div>
+  <div class="cookie-actions">
+    <button class="btn-cookie primary" id="acceptCookies">Akzeptieren</button>
+    <button class="btn-cookie ghost" id="rejectCookies">Ablehnen</button>
+    <a href="/datenschutz/" class="btn-cookie ghost" style="text-align: center; line-height: 1.2;">Details</a>
+  </div>
+</div>
+
+<!-- ============================================================
+     ♿ ACCESSIBILITY AID HTML
+     ============================================================ -->
+<button class="a11y-toggle" id="a11yToggle" aria-label="Bedienungshilfe öffnen">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M12 8v8M8 12h8"></path>
+  </svg>
+</button>
+
+<div class="a11y-panel" id="a11yPanel">
+  <h4>Bedienungs­hilfe</h4>
+  
+  <div class="a11y-row">
+    <span class="a11y-label">Hoher Kontrast</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleContrast">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="a11y-row">
+    <span class="a11y-label">Große Schriftstärke</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleText">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="a11y-row">
+    <span class="a11y-label">Animationen stoppen</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleAnimation">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="a11y-row">
+    <span class="a11y-label">Links hervorheben</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleLinks">
+      <span class="slider"></span>
+    </label>
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     🍪 COOKIE BANNER LOGIC (triggered by loader)
+     ============================================================ */
+  const cookieBanner = document.getElementById('cookieBanner');
+  const acceptCookies = document.getElementById('acceptCookies');
+  const rejectCookies = document.getElementById('rejectCookies');
+
+  acceptCookies?.addEventListener('click', () => {
+    localStorage.setItem('cookiesAccepted', 'true');
+    cookieBanner.classList.remove('visible');
+  });
+
+  rejectCookies?.addEventListener('click', () => {
+    localStorage.setItem('cookiesAccepted', 'false');
+    cookieBanner.classList.remove('visible');
+  });
+
+  /* ============================================================
+     ♿ ACCESSIBILITY AID LOGIC
+     ============================================================ */
+  const a11yToggle = document.getElementById('a11yToggle');
+  const a11yPanel = document.getElementById('a11yPanel');
+
+  a11yToggle?.addEventListener('click', () => {
+    a11yPanel.classList.toggle('open');
+  });
+
+  // Close panel on click outside
+  document.addEventListener('click', (e) => {
+    if (a11yPanel.classList.contains('open') && !a11yPanel.contains(e.target) && !a11yToggle.contains(e.target)) {
+      a11yPanel.classList.remove('open');
+    }
+  });
+
+  // Toggles
+  function setupA11yToggle(id, className) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    
+    // Load state
+    if (localStorage.getItem(id) === 'true') {
+      el.checked = true;
+      document.body.classList.add(className);
+    }
+
+    el.addEventListener('change', () => {
+      const active = el.checked;
+      document.body.classList.toggle(className, active);
+      localStorage.setItem(id, active);
+    });
+  }
+
+  setupA11yToggle('toggleContrast', 'high-contrast');
+  setupA11yToggle('toggleText', 'large-text');
+  setupA11yToggle('toggleAnimation', 'stop-animations');
+  setupA11yToggle('toggleLinks', 'highlight-links');
+
+</script>
+
+
+
+</body>
+</html>
